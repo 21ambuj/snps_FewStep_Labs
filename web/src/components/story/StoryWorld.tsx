@@ -58,16 +58,17 @@ export function StoryWorld() {
           "-=1.0"
         );
 
-      // Waiting girl rhythmic hand wave
+      // Waiting girl rhythmic hand wave around exact shoulder joint
       gsap.to('[data-story="girl-wave"]', {
         rotation: 18,
+        svgOrigin: "29 39",
         duration: 0.65,
         repeat: -1,
         yoyo: true,
         ease: "sine.inOut",
       });
 
-      // Articulated schoolboy running naturally toward the bus, then waiting sway
+      // Articulated schoolboy running naturally toward the bus with locked SVG hip/shoulder pivots
       const boy = root.querySelector('[data-story="running-boy"]');
       const legF = root.querySelector('[data-story="boy-leg-front"]');
       const legB = root.querySelector('[data-story="boy-leg-back"]');
@@ -79,18 +80,18 @@ export function StoryWorld() {
       if (boy && legF && legB && armF && armB && boyBody && boyBag) {
         const stride = gsap.timeline({ repeat: 8, yoyo: true });
         stride
-          .to(legF, { rotation: 26, duration: 0.24, ease: "sine.inOut" }, 0)
-          .to(legB, { rotation: -26, duration: 0.24, ease: "sine.inOut" }, 0)
-          .to(armF, { rotation: -24, duration: 0.24, ease: "sine.inOut" }, 0)
-          .to(armB, { rotation: 24, duration: 0.24, ease: "sine.inOut" }, 0)
-          .to(boyBody, { y: -5, duration: 0.24, ease: "sine.out" }, 0)
-          .to(boyBag, { rotation: -6, duration: 0.24, ease: "sine.inOut" }, 0);
+          .to(legF, { rotation: 22, svgOrigin: "30 60", duration: 0.24, ease: "sine.inOut" }, 0)
+          .to(legB, { rotation: -22, svgOrigin: "25 60", duration: 0.24, ease: "sine.inOut" }, 0)
+          .to(armF, { rotation: -22, svgOrigin: "24 43", duration: 0.24, ease: "sine.inOut" }, 0)
+          .to(armB, { rotation: 22, svgOrigin: "29 43", duration: 0.24, ease: "sine.inOut" }, 0)
+          .to(boyBody, { y: -4.5, duration: 0.24, ease: "sine.out" }, 0)
+          .to(boyBag, { rotation: -5, svgOrigin: "22 46", duration: 0.24, ease: "sine.inOut" }, 0);
 
         const boyMaster = gsap.timeline();
         boyMaster
           .to(boy, {
-            x: "+=345",
-            duration: 4.1,
+            x: "+=265",
+            duration: 3.9,
             ease: "power2.out",
           })
           .add(() => {
@@ -103,7 +104,7 @@ export function StoryWorld() {
             gsap.to(boyBody, { y: 0, duration: 0.3 });
             // Natural forward-backward waiting sway beside the bus
             gsap.to(boy, {
-              x: "+=14",
+              x: "+=12",
               duration: 2.2,
               repeat: -1,
               yoyo: true,
@@ -117,7 +118,8 @@ export function StoryWorld() {
               ease: "sine.inOut",
             });
             gsap.to('[data-story="boy-head"]', {
-              rotation: 5,
+              rotation: 4.5,
+              svgOrigin: "28 36",
               duration: 1.9,
               repeat: -1,
               yoyo: true,
@@ -165,6 +167,7 @@ export function StoryWorld() {
       });
       gsap.to('[data-story="player-2-arm"]', {
         rotation: -18,
+        svgOrigin: "33 40",
         duration: 0.8,
         repeat: -1,
         yoyo: true,
@@ -172,6 +175,7 @@ export function StoryWorld() {
       });
       gsap.to('[data-story="teacher-arm"]', {
         rotation: -9,
+        svgOrigin: "286 168",
         duration: 1.8,
         repeat: -1,
         yoyo: true,
@@ -179,6 +183,7 @@ export function StoryWorld() {
       });
       gsap.to('[data-story="student-raise"]', {
         rotation: -10,
+        svgOrigin: "126 242",
         duration: 1.4,
         repeat: -1,
         yoyo: true,

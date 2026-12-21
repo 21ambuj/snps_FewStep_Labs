@@ -580,7 +580,7 @@ export default function AdminDashboardPage() {
                       onChange={(e) => setNPinned(e.target.checked)}
                       className="accent-crimson-600"
                     />
-                    Pin to top
+                    Mark Important
                   </label>
                 </div>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -668,7 +668,7 @@ export default function AdminDashboardPage() {
                       <button
                         type="button"
                         onClick={() => updateNotice(n.id, { isPinned: !n.isPinned })}
-                        title="Toggle pin"
+                        title="Toggle important"
                         className={`rounded-lg p-2 ${
                           n.isPinned
                             ? "bg-amber-100 text-amber-800"

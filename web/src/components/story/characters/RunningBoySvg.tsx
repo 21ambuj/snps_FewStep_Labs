@@ -2,8 +2,8 @@ import React from "react";
 
 /**
  * Articulated SVG schoolboy carrying a school bag.
- * Separate joint-anchored groups let GSAP drive realistic running/walking
- * strides and natural idle weight-shifts without robotic snapping.
+ * Hip/shoulder pivots are driven by GSAP `svgOrigin` so limbs stay locked
+ * inside the torso/shorts sockets throughout the full stride and idle sway.
  */
 export function RunningBoyGroup({ x = 0, y = 0, scale = 1 }: { x?: number; y?: number; scale?: number }) {
   return (
@@ -23,38 +23,34 @@ export function RunningBoyGroup({ x = 0, y = 0, scale = 1 }: { x?: number; y?: n
 
       {/* inner bounce body */}
       <g data-story="boy-body">
-        {/* Back leg */}
-        <g data-story="boy-leg-back" style={{ transformOrigin: "26px 64px" }}>
+        {/* Back leg — starts high inside shorts so rotation never shows a gap */}
+        <g data-story="boy-leg-back">
           <path
-            d="M26 64 L22 81 L18 92"
+            d="M25 58 L23 76 L20 92"
             stroke="#1e293b"
-            strokeWidth="7.5"
+            strokeWidth="8"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
           {/* shoe */}
-          <path
-            d="M14 91.5 Q20 89 24.5 92.5 Q23 95 14 95 Z"
-            fill="#1c1917"
-          />
-          <rect x="14" y="93.2" width="10" height="1.8" rx="0.9" fill="#e7e5e4" />
+          <path d="M16 91.5 Q22 89 27 92.5 Q25.5 95 16 95 Z" fill="#1c1917" />
+          <rect x="16" y="93.2" width="10.5" height="1.8" rx="0.9" fill="#e7e5e4" />
         </g>
 
         {/* Back arm */}
-        <g data-story="boy-arm-back" style={{ transformOrigin: "29px 44px" }}>
+        <g data-story="boy-arm-back">
           <path
-            d="M29 44 L36 56 L42 58"
-            stroke="#f4d9b8"
-            strokeWidth="5.2"
+            d="M29 44 L36 55 L41 58"
+            stroke="#f4cfa8"
+            strokeWidth="5.4"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          {/* sleeve */}
-          <path d="M29 44 L33 50" stroke="#ffffff" strokeWidth="6.4" strokeLinecap="round" />
+          <path d="M29 43 L33 50" stroke="#ffffff" strokeWidth="6.6" strokeLinecap="round" />
         </g>
 
         {/* School backpack */}
-        <g data-story="boy-bag" style={{ transformOrigin: "22px 46px" }}>
+        <g data-story="boy-bag">
           <rect
             x="8"
             y="38"
@@ -67,68 +63,52 @@ export function RunningBoyGroup({ x = 0, y = 0, scale = 1 }: { x?: number; y?: n
           />
           <rect x="10" y="47" width="10" height="11" rx="3" fill="#991b1b" />
           <line x1="12" y1="51" x2="18" y2="51" stroke="#fbbf24" strokeWidth="1.6" strokeLinecap="round" />
-          {/* bottle pocket */}
           <rect x="6" y="50" width="4" height="9" rx="1.5" fill="#0ea5e9" />
-          {/* strap across shoulder */}
           <path d="M21 39 Q26 42 25 56" fill="none" stroke="#450a0a" strokeWidth="2.5" strokeLinecap="round" />
         </g>
 
-        {/* Front leg */}
-        <g data-story="boy-leg-front" style={{ transformOrigin: "29px 64px" }}>
+        {/* Front leg — starts high inside shorts for seamless hip joint */}
+        <g data-story="boy-leg-front">
           <path
-            d="M29 64 L34 80 L38 92"
+            d="M30 58 L33 76 L36 92"
             stroke="#334155"
-            strokeWidth="7.8"
+            strokeWidth="8.2"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          {/* shoe */}
-          <path
-            d="M34 91.5 Q42 89 46 92.5 Q44.5 95 34 95 Z"
-            fill="#1c1917"
-          />
-          <rect x="34" y="93.2" width="11" height="1.8" rx="0.9" fill="#f5f5f4" />
+          <path d="M32 91.5 Q40 89 45 92.5 Q43.5 95 32 95 Z" fill="#1c1917" />
+          <rect x="32" y="93.2" width="12" height="1.8" rx="0.9" fill="#f5f5f4" />
         </g>
 
-        {/* Shorts / trouser hip */}
+        {/* Shorts / trouser hip cap rendered ON TOP of leg origins to lock joints */}
         <path
-          d="M20 58 Q28 56 36 58 L35 67 Q28 69 21 67 Z"
+          d="M19 57 Q28 55 37 57 L36 68 Q28 70 20 68 Z"
           fill="#1e293b"
         />
-        {/* Belt with gold buckle */}
-        <rect x="20" y="57.5" width="16" height="2.4" fill="#450a0a" />
-        <rect x="27" y="57" width="3.5" height="3.2" rx="0.6" fill="#f59e0b" />
+        <rect x="19" y="56.5" width="18" height="2.4" fill="#450a0a" />
+        <rect x="27" y="56" width="3.5" height="3.2" rx="0.6" fill="#f59e0b" />
 
         {/* Crisp white school shirt + maroon tie */}
         <path
-          d="M21 39 Q28 36 35 39 L36 58 Q28 60 20 58 Z"
+          d="M20.5 39 Q28 36 35.5 39 L36.5 57.5 Q28 59.5 19.5 57.5 Z"
           fill="#fffdf9"
           stroke="#d6d3d1"
           strokeWidth="0.9"
         />
-        {/* collar */}
         <path d="M24 38 L28 43 L32 38" fill="#ffffff" stroke="#d6d3d1" strokeWidth="0.8" />
-        {/* maroon tie */}
         <path d="M27.2 42 L28.8 42 L29.6 52 L28 54.5 L26.4 52 Z" fill="#7f1d1d" />
-        {/* badge dot */}
         <circle cx="32.2" cy="44.5" r="1.4" fill="#d97706" />
 
         {/* Head */}
-        <g data-story="boy-head" style={{ transformOrigin: "28px 36px" }}>
-          {/* neck */}
-          <rect x="25.8" y="32" width="4.5" height="7" rx="2" fill="#eab68c" />
-          {/* face */}
+        <g data-story="boy-head">
+          <rect x="25.8" y="31" width="4.5" height="8" rx="2" fill="#eab68c" />
           <ellipse cx="29" cy="24" rx="10.2" ry="11.2" fill="#f4cfa8" />
-          {/* rosy cheek */}
           <ellipse cx="33.5" cy="27" rx="2.4" ry="1.4" fill="#fca5a5" opacity="0.45" />
-          {/* ear */}
           <circle cx="19.5" cy="25" r="2.6" fill="#eab68c" />
-          {/* hair */}
           <path
             d="M18.6 23 C18 13, 25 9.5, 34 11.5 C38 12.5, 40.2 16, 39.2 19.5 C35 16.5, 29 17.2, 23 19.5 C21 20.5, 19.8 22, 18.6 23 Z"
             fill="#1c1917"
           />
-          {/* eye & smile */}
           <circle cx="33" cy="23.2" r="1.35" fill="#1c1917" />
           <path
             d="M31.5 28.5 Q34 30.5 36.2 28.4"
@@ -139,16 +119,16 @@ export function RunningBoyGroup({ x = 0, y = 0, scale = 1 }: { x?: number; y?: n
           />
         </g>
 
-        {/* Front arm swinging naturally */}
-        <g data-story="boy-arm-front" style={{ transformOrigin: "24px 44px" }}>
+        {/* Front arm swinging from shoulder joint */}
+        <g data-story="boy-arm-front">
           <path
-            d="M24 44 L17 55 L22 61"
+            d="M24 43 L18 55 L23 60"
             stroke="#f4cfa8"
             strokeWidth="5.4"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <path d="M24 44 L20.5 50" stroke="#fffdf9" strokeWidth="6.6" strokeLinecap="round" />
+          <path d="M24 43 L20.5 50" stroke="#fffdf9" strokeWidth="6.8" strokeLinecap="round" />
         </g>
       </g>
     </g>

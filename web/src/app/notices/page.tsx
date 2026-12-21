@@ -3,12 +3,9 @@
 import React, { useMemo, useState } from "react";
 import {
   AlertTriangle,
-  ArrowRight,
   Bell,
-  Calendar,
   Download,
   FileText,
-  Pin,
   Search,
   Share2,
 } from "lucide-react";
@@ -16,6 +13,7 @@ import { SCHOOL } from "@/data/school";
 import { useSiteStore } from "@/lib/store";
 import type { NoticeCategory, NoticeItem } from "@/lib/types";
 import { Modal } from "@/components/ui/Modal";
+import { NoticeBoardHero } from "@/components/notices/NoticeBoardHero";
 
 const TABS: Array<"All" | NoticeCategory> = [
   "All",
@@ -77,74 +75,13 @@ export default function NoticesPage() {
       );
   }, [published, category, query]);
 
-  const urgentCount = published.filter((n) => n.isUrgent).length;
-  const pdfCount = published.filter((n) => Boolean(n.pdfLabel)).length;
-
   return (
     <div>
-      {/* Simple title + short line + compact Latest Notice highlight */}
-      <div className="mx-auto max-w-6xl px-4 pt-6 pb-2 sm:px-6 lg:px-8">
-        <h1 className="font-display text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">
-          Live Notice Board
-        </h1>
-        <div className="mt-2 h-1 w-14 rounded-full bg-gradient-to-r from-[#1e293b] to-[#d97706]" />
-        <p className="mt-2 max-w-2xl text-sm text-slate-600">
-          {published.length} active notices{urgentCount > 0 ? ` • ${urgentCount} urgent` : ""} • {pdfCount} PDF circulars.
-        </p>
-
-        {latestNotice && (
-          <div className="mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 via-white to-stone-50 p-4 shadow-xs sm:flex-row sm:items-center sm:p-5">
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#1e293b] px-2.5 py-0.5 text-white uppercase">
-                  {latestNotice.isUrgent ? (
-                    <>
-                      <AlertTriangle className="h-3 w-3" />
-                      Latest Urgent
-                    </>
-                  ) : (
-                    <>
-                      <Pin className="h-3 w-3" />
-                      Latest Notice
-                    </>
-                  )}
-                </span>
-                <span className="inline-flex items-center gap-1 text-slate-600">
-                  <Calendar className="h-3.5 w-3.5 text-[#b45309]" />
-                  {latestNotice.date}
-                </span>
-              </div>
-              <h2 className="mt-2 font-display text-base font-bold text-navy-900 sm:text-lg">
-                {latestNotice.title}
-              </h2>
-              <p className="mt-1 line-clamp-2 text-xs text-slate-600 sm:text-sm">
-                {latestNotice.summary}
-              </p>
-            </div>
-            <div className="flex shrink-0 flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setSelected(latestNotice)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-navy-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#b45309]"
-              >
-                Read Notice
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
-              <a
-                href={`https://wa.me/?text=${encodeURIComponent(
-                  `${SCHOOL.fullName} — ${latestNotice.title}\n${latestNotice.summary}\n${SCHOOL.siteUrl}/notices`
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-emerald-700"
-              >
-                <Share2 className="h-3.5 w-3.5" />
-                Share
-              </a>
-            </div>
-          </div>
-        )}
-      </div>
+      {/* Illustrated Noticeboard Hero showing ONLY the latest notice with students reading */}
+      <NoticeBoardHero
+        latestNotice={latestNotice}
+        onRead={(notice) => setSelected(notice)}
+      />
 
       {/* Main Board */}
       <section className="py-6 sm:py-8">
@@ -240,9 +177,8 @@ export default function NoticesPage() {
                           {notice.category}
                         </span>
                         {notice.isPinned && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-navy-900 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300">
-                            <Pin className="h-3 w-3" />
-                            Pinned
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#d97706] px-2.5 py-0.5 text-[11px] font-bold text-white">
+                            Important
                           </span>
                         )}
                       </div>

@@ -33,7 +33,7 @@ export function SceneClassroom() {
         <div className="mt-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           {/* Interactive chalkboard integrated into the wall */}
           <div className="lg:col-span-7">
-            <div className="relative rounded-2xl border-[10px] border-[#78350f] bg-[#1b4332] p-6 text-white shadow-2xl sm:p-8">
+            <div className="relative rounded-2xl border-[6px] border-[#78350f] bg-[#1b4332] p-4 text-white shadow-2xl sm:border-[10px] sm:p-8">
               {/* chalk tray */}
               <div className="pointer-events-none absolute right-6 -bottom-3 h-2.5 w-24 rounded-full bg-[#e7e5e4]" />
               <div className="pointer-events-none absolute right-36 -bottom-3 h-2.5 w-12 rounded-full bg-[#fbbf24]" />

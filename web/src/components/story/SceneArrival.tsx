@@ -18,31 +18,31 @@ export function SceneArrival() {
       id="scene-arrival"
       data-scene="arrival"
       aria-label="S.N. Public School Arrival Scene"
-      className="relative min-h-[calc(100svh-104px)] w-full overflow-hidden bg-gradient-to-b from-[#7cb9f8] via-[#cfe7ff] to-[#fff4d6]"
+      className="relative flex min-h-[calc(100svh-104px)] w-full flex-col justify-between overflow-hidden bg-gradient-to-b from-[#7cb9f8] via-[#cfe7ff] to-[#14532d]"
     >
       {/* Integrated Editorial Title — sits naturally in the open sky (no card box) */}
       <div
         data-story="hero-copy"
-        className="pointer-events-none relative z-20 mx-auto flex max-w-5xl flex-col items-center px-4 pt-20 text-center sm:px-6 sm:pt-24 lg:pt-22"
+        className="pointer-events-none relative z-20 mx-auto flex max-w-5xl flex-col items-center px-4 pt-20 pb-2 text-center sm:px-6 sm:pt-24 lg:pt-22"
       >
-        <p className="text-[11px] font-bold tracking-[0.2em] text-[#7f1d1d] uppercase sm:text-xs">
+        <p className="text-[10.5px] font-bold tracking-[0.16em] text-[#7f1d1d] uppercase sm:text-xs sm:tracking-[0.2em]">
           CBSE 10+2 • Mirzapur • Est. June 1998
         </p>
-        <h1 className="mt-2 font-display text-3xl font-bold leading-[1.08] tracking-tight text-[#450a0a] drop-shadow-[0_1px_0_rgba(255,255,255,0.65)] sm:text-5xl lg:text-[60px]">
+        <h1 className="mt-2 font-display text-[28px] font-bold leading-[1.08] tracking-tight text-[#450a0a] drop-shadow-[0_1px_0_rgba(255,255,255,0.65)] sm:text-5xl lg:text-[60px]">
           S.N. Public School
         </h1>
-        <p className="mt-2.5 max-w-xl text-sm font-medium text-[#450a0a]/85 sm:text-base lg:text-lg">
+        <p className="mt-2 max-w-md text-[13px] font-medium leading-relaxed text-[#450a0a]/85 sm:mt-2.5 sm:max-w-xl sm:text-base lg:text-lg">
           Duty • Devotion • Discipline — welcoming students into a vibrant campus
           of learning, values, and care.
         </p>
       </div>
 
-      {/* Full-bleed Living 2D Storybook Campus SVG */}
-      <div className="pointer-events-none relative z-10 -mt-10 w-full sm:-mt-16 lg:-mt-20">
+      {/* Full-bleed Living 2D Storybook Campus SVG — responsive mobile framing */}
+      <div className="pointer-events-none relative z-10 mt-auto w-full sm:-mt-12 lg:-mt-20">
         <svg
           viewBox="0 0 1440 600"
-          preserveAspectRatio="xMidYMax slice"
-          className="block h-[420px] w-full sm:h-[520px] lg:h-[600px]"
+          preserveAspectRatio="xMidYMax meet"
+          className="block aspect-[12/5] w-full min-h-[240px] max-h-[680px]"
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
         >
@@ -263,13 +263,13 @@ export function SceneArrival() {
             <rect x="0" y="570" width="1440" height="34" fill="#14532d" />
 
             {/* Friendly girl waving beside bus entrance */}
-            <WaitingStudentGirl x={820} y={392} scale={1.08} />
+            <WaitingStudentGirl x={706} y={392} scale={1.08} />
 
-            {/* Parked / softly idling yellow SNPS School Bus */}
-            <SchoolBusGroup x={858} y={388} scale={1.22} />
+            {/* Parked / softly idling yellow SNPS School Bus — centered in safe zone */}
+            <SchoolBusGroup x={744} y={388} scale={1.22} />
 
             {/* Articulated schoolboy running toward the bus with backpack */}
-            <RunningBoyGroup x={420} y={388} scale={1.18} />
+            <RunningBoyGroup x={380} y={388} scale={1.18} />
 
             {/* Foreground corner trees framing the cinematic scene */}
             <StorybookTree x={84} y={482} scale={1.32} variant="layered" />
