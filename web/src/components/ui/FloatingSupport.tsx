@@ -42,7 +42,7 @@ interface ChatMessage {
   report?: ChatReport;
 }
 
-// Custom geometric emblem blending a speech mark, compass diamond, and knowledge quill
+// Distinctive AI Help emblem: crisp rounded chat bubble with stylized dual-spark node
 function SnpsAiMark({ className = "h-6 w-6" }: { className?: string }) {
   return (
     <svg
@@ -51,18 +51,13 @@ function SnpsAiMark({ className = "h-6 w-6" }: { className?: string }) {
       aria-hidden="true"
       className={className}
     >
+      <rect x="4" y="6" width="28" height="21" rx="8" fill="#FFFFFF" />
+      <path d="M12 26.5L10 31.5L16.5 27H12Z" fill="#FFFFFF" />
       <path
-        d="M18 4C10.8 4 5 9.4 5 16.1C5 19.6 6.6 22.8 9.2 25L8 31.2L14.1 28.4C15.3 28.7 16.6 28.8 18 28.8C25.2 28.8 31 23.4 31 16.1C31 9.4 25.2 4 18 4Z"
-        fill="rgba(255,255,255,0.12)"
-        stroke="#FCD34D"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
+        d="M18 10.5L19.9 14.9L24.3 16.8L19.9 18.7L18 23.1L16.1 18.7L11.7 16.8L16.1 14.9L18 10.5Z"
+        fill="#0F766E"
       />
-      <path
-        d="M18 9.5L20.4 14.3L25.2 16.6L20.4 18.9L18 23.7L15.6 18.9L10.8 16.6L15.6 14.3L18 9.5Z"
-        fill="#FFFFFF"
-      />
-      <circle cx="18" cy="16.6" r="2.1" fill="#D97706" />
+      <circle cx="25.5" cy="11.5" r="2" fill="#F59E0B" />
     </svg>
   );
 }
@@ -314,14 +309,8 @@ export function FloatingSupport() {
 
   return (
     <>
-      {/* single attractive AI floating button */}
+      {/* floating AI help button — distinct Teal/Sapphire contrast */}
       <div className="fixed right-4 bottom-20 z-50 lg:right-6 lg:bottom-6">
-        {!open && (
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-1 animate-pulse rounded-full bg-gradient-to-r from-amber-400/35 via-crimson-500/30 to-navy-800/30 blur-md"
-          />
-        )}
         <motion.button
           whileHover={{ y: -2, scale: 1.03 }}
           whileTap={{ scale: 0.96 }}
@@ -329,9 +318,9 @@ export function FloatingSupport() {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? "Close SNPS AI Help" : "Open SNPS AI Help and Report"}
-          className="relative flex items-center gap-2.5 rounded-full border border-amber-300/40 bg-gradient-to-r from-[#450a0a] via-[#7f1d1d] to-[#b45309] p-2 pr-4 text-white shadow-2xl shadow-black/30 transition sm:p-2 sm:pr-5"
+          className="relative flex items-center gap-2.5 rounded-full border border-white/30 bg-gradient-to-r from-[#0f766e] via-[#0e7490] to-[#1d4ed8] p-2 pr-4 text-white shadow-xl shadow-slate-900/30 transition sm:pr-5"
         >
-          <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 ring-1 ring-amber-300/40">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/30">
             {open ? (
               <X className="h-5 w-5 text-white" />
             ) : (
@@ -340,11 +329,11 @@ export function FloatingSupport() {
           </span>
           <span className="flex flex-col text-left leading-tight">
             <span className="font-display text-xs font-bold tracking-wide text-white sm:text-[13px]">
-              {open ? "Close Desk" : "SNPS AI Help"}
+              {open ? "Close Desk" : "Ask SNPS AI"}
             </span>
             {!open && (
-              <span className="text-[10px] font-medium text-amber-200/90">
-                Q&amp;A &amp; Quick Report
+              <span className="text-[10px] font-medium text-cyan-100">
+                Instant Help &amp; Report
               </span>
             )}
           </span>
@@ -364,7 +353,7 @@ export function FloatingSupport() {
             className="fixed right-3 bottom-36 z-50 flex h-[min(545px,calc(100dvh-168px))] w-[calc(100vw-24px)] max-w-[390px] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-slate-950/25 lg:right-6 lg:bottom-24 lg:h-[min(545px,73vh)]"
           >
             {/* header */}
-            <div className="flex items-center justify-between gap-3 bg-gradient-to-r from-[#450a0a] via-[#7f1d1d] to-[#b45309] px-4 py-3.5 text-white">
+            <div className="flex items-center justify-between gap-3 bg-gradient-to-r from-[#0f766e] via-[#0e7490] to-[#1d4ed8] px-4 py-3.5 text-white">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 ring-1 ring-amber-300/40">
                   <SnpsAiMark className="h-7 w-7" />

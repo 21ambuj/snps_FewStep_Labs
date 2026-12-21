@@ -21,7 +21,7 @@ export function NoticeTicker({ overlay = false }: { overlay?: boolean }) {
         <div
           className={`mx-auto flex w-full max-w-7xl items-center gap-3 overflow-hidden rounded-full px-2 py-1.5 sm:px-3 ${
             overlay
-              ? "border border-white/25 bg-white/95 shadow-lg shadow-black/20 backdrop-blur-md"
+              ? "border border-white/40 bg-white shadow-lg shadow-black/15"
               : "border border-stone-200 bg-white shadow-sm"
           }`}
         >

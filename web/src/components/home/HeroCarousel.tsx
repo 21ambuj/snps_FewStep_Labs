@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import { HERO_SLIDES } from "@/data/school";
 import { CampusVisual } from "@/components/ui/CampusVisual";
@@ -24,7 +24,6 @@ const VISUAL_TONES: Array<"navy" | "crimson" | "gold"> = [
 export function HeroCarousel() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const prefersReduced = useReducedMotion();
 
   useEffect(() => {
     if (paused) return;
@@ -46,37 +45,17 @@ export function HeroCarousel() {
       onMouseLeave={() => setPaused(false)}
       aria-label="S.N. Public School highlights"
     >
-      {/* vibrant animated gradient backdrop */}
+      {/* smooth gradient backdrop with zero continuous repaint overhead */}
       <div
-        className={`absolute inset-0 bg-gradient-to-br transition-all duration-700 ${SLIDE_BACKDROPS[index]}`}
+        className={`absolute inset-0 bg-gradient-to-br transition-colors duration-700 ${SLIDE_BACKDROPS[index]}`}
       />
-
-      {/* softly drifting color glow orbs */}
-      <motion.div
+      <div
         aria-hidden="true"
-        animate={
-          prefersReduced
-            ? undefined
-            : { x: [0, 28, -12, 0], y: [0, -18, 16, 0], scale: [1, 1.08, 0.96, 1] }
-        }
-        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -top-24 -right-16 h-96 w-96 rounded-full bg-amber-400/25 blur-3xl"
-      />
-      <motion.div
-        aria-hidden="true"
-        animate={
-          prefersReduced
-            ? undefined
-            : { x: [0, -24, 18, 0], y: [0, 20, -14, 0], scale: [1, 0.95, 1.1, 1] }
-        }
-        transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -bottom-28 -left-20 h-96 w-96 rounded-full bg-cyan-300/25 blur-3xl"
-      />
-      <motion.div
-        aria-hidden="true"
-        animate={prefersReduced ? undefined : { opacity: [0.18, 0.34, 0.18] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute top-1/3 left-1/3 h-64 w-64 rounded-full bg-sky-300/20 blur-3xl"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 86% 18%, rgba(251,191,36,0.22), transparent 42%), radial-gradient(circle at 12% 84%, rgba(217,119,6,0.18), transparent 46%)",
+        }}
       />
 
       <div className="relative mx-auto max-w-7xl px-4 pt-20 pb-14 sm:px-6 sm:pt-24 sm:pb-16 lg:px-8 lg:pt-24 lg:pb-20">
@@ -86,12 +65,12 @@ export function HeroCarousel() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={slide.id}
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
               >
-                <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-semibold text-amber-200 ring-1 ring-white/25 backdrop-blur-sm">
+                <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-semibold text-amber-200 ring-1 ring-white/25">
                   <Sparkles className="h-3.5 w-3.5 text-amber-300" />
                   CBSE 10+2 • Mirzapur • Est. 1998
                 </span>
@@ -114,7 +93,7 @@ export function HeroCarousel() {
                   </Link>
                   <Link
                     href={slide.secondaryCta.href}
-                    className="inline-flex items-center gap-2 rounded-xl bg-white/12 px-6 py-3.5 text-sm font-semibold text-white ring-1 ring-white/30 backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-white/22"
+                    className="inline-flex items-center gap-2 rounded-xl bg-white/12 px-6 py-3.5 text-sm font-semibold text-white ring-1 ring-white/30 transition hover:-translate-y-0.5 hover:bg-white/20"
                   >
                     {slide.secondaryCta.label}
                   </Link>
@@ -160,20 +139,16 @@ export function HeroCarousel() {
             </div>
           </div>
 
-          {/* Right gently floating colorful showcase visual */}
+          {/* Right crisp showcase visual */}
           <div className="lg:col-span-6">
-            <motion.div
-              animate={prefersReduced ? undefined : { y: [0, -8, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="rounded-3xl bg-white/12 p-2 shadow-2xl shadow-slate-950/35 ring-1 ring-white/25 backdrop-blur-md"
-            >
+            <div className="rounded-3xl bg-white/10 p-2 shadow-2xl shadow-black/30 ring-1 ring-white/20">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={slide.id + "-visual"}
-                  initial={{ opacity: 0, scale: 0.97 }}
+                  initial={{ opacity: 0, scale: 0.98 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  exit={{ opacity: 0, scale: 0.99 }}
+                  transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <CampusVisual
                     title={slide.visualTitle}
@@ -187,7 +162,7 @@ export function HeroCarousel() {
                   />
                 </motion.div>
               </AnimatePresence>
-            </motion.div>
+            </div>
           </div>
         </div>
       </div>
