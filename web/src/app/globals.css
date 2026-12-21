@@ -77,8 +77,112 @@
   animation-play-state: paused;
 }
 
+@keyframes story-cloud-slow {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(42px, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes story-cloud-mid {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-32px, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes story-tree-sway {
+  0%, 100% { transform: rotate(-1.3deg); }
+  50% { transform: rotate(1.6deg); }
+}
+
+@keyframes story-tree-sway-alt {
+  0%, 100% { transform: rotate(1.4deg); }
+  50% { transform: rotate(-1.2deg); }
+}
+
+@keyframes story-flag-wave {
+  0%, 100% { transform: scaleX(1) skewY(0deg); }
+  35% { transform: scaleX(0.94) skewY(-3.5deg); }
+  70% { transform: scaleX(0.97) skewY(2deg); }
+}
+
+@keyframes story-bird-flap {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(-0.55); }
+}
+
+@keyframes story-blink {
+  0%, 45%, 100% { opacity: 0.25; }
+  50%, 92% { opacity: 1; }
+}
+
+@keyframes story-lamp-glow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.9; }
+}
+
+@keyframes story-float-soft {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -7px, 0); }
+}
+
+.story-cloud-slow {
+  will-change: transform;
+  animation: story-cloud-slow 24s ease-in-out infinite;
+}
+
+.story-cloud-mid {
+  will-change: transform;
+  animation: story-cloud-mid 18s ease-in-out infinite;
+}
+
+.story-tree-sway {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: story-tree-sway 5.8s ease-in-out infinite;
+}
+
+.story-tree-sway-alt {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: story-tree-sway-alt 6.6s ease-in-out infinite;
+}
+
+.story-flag {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: story-flag-wave 2.8s ease-in-out infinite;
+}
+
+.story-wing {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: story-bird-flap 0.55s ease-in-out infinite;
+}
+
+.story-blink {
+  animation: story-blink 1.4s ease-in-out infinite;
+}
+
+.story-lamp-glow {
+  animation: story-lamp-glow 3.4s ease-in-out infinite;
+}
+
+.story-float-soft {
+  will-change: transform;
+  animation: story-float-soft 4.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-ticker {
+  .animate-ticker,
+  .story-cloud-slow,
+  .story-cloud-mid,
+  .story-tree-sway,
+  .story-tree-sway-alt,
+  .story-flag,
+  .story-wing,
+  .story-blink,
+  .story-lamp-glow,
+  .story-float-soft {
     animation: none;
   }
   html {

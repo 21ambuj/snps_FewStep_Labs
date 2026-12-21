@@ -25,6 +25,10 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SCHOOL.siteUrl),
+  icons: {
+    icon: "/images/snps-logo.png",
+    apple: "/images/snps-logo.png",
+  },
   title: {
     default: "S.N. Public School, Mirzapur | CBSE 10+2 • Est. 1998",
     template: "%s | S.N. Public School, Mirzapur",
