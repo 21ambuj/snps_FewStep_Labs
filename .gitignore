@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Next.js build outputs
+.next/
+*/.next/
+out/
+*/out/
+build/
+*/build/
+
+# Env & local secrets
+.env*
+*.pem
+
+# Misc & tooling
+.DS_Store
+Thumbs.db
+.vercel/
+*/.vercel/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
