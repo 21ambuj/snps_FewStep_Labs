@@ -126,6 +126,25 @@ export function SceneActivities() {
             </div>
           </div>
         </div>
+
+        {/* Thumb-friendly horizontal swipe snapshot strip (great on phones!) */}
+        <div className="mt-10 -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0">
+          {[
+            { label: "Smart Classes", sub: "Interactive digital learning", bg: "from-[#7f1d1d] to-[#991b1b]" },
+            { label: "Central Library", sub: "Reading & reference space", bg: "from-[#b45309] to-[#d97706]" },
+            { label: "Computer Lab", sub: "Hands-on IT education", bg: "from-[#1e293b] to-[#334155]" },
+            { label: "Safe Hostel", sub: "Structured daily care", bg: "from-[#14532d] to-[#15803d]" },
+          ].map((card) => (
+            <Link
+              key={card.label}
+              href="/gallery"
+              className={`min-w-[70%] snap-start rounded-2xl bg-gradient-to-br ${card.bg} p-4 text-white shadow-md transition hover:-translate-y-0.5 sm:min-w-0`}
+            >
+              <p className="font-display text-sm font-bold">{card.label}</p>
+              <p className="mt-0.5 text-[11px] text-white/80">{card.sub}</p>
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   );

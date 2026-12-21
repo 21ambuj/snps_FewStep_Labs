@@ -1,11 +1,29 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, MapPin, Phone } from "lucide-react";
 import { SCHOOL } from "@/data/school";
 
 export function SceneEntrance() {
+  const [officeOpen, setOfficeOpen] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      try {
+        const now = new Date();
+        const ist = new Date(
+          now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" })
+        );
+        const day = ist.getDay(); // 0 = Sunday
+        const mins = ist.getHours() * 60 + ist.getMinutes();
+        setOfficeOpen(day >= 1 && day <= 6 && mins >= 8 * 60 && mins <= 14 * 60 + 30);
+      } catch {
+        setOfficeOpen(null);
+      }
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
   return (
     <section
       id="scene-entrance"
@@ -79,7 +97,20 @@ export function SceneEntrance() {
           admission desk responds promptly.
         </p>
 
-        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        {officeOpen !== null && (
+          <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white ring-1 ring-white/20">
+            <span
+              className={`h-2 w-2 rounded-full ${
+                officeOpen ? "bg-emerald-400" : "bg-amber-400"
+              }`}
+            />
+            {officeOpen
+              ? "Office Open Now (Mon–Sat, 8:00 AM – 2:30 PM)"
+              : "Office Closed • Opens Mon–Sat at 8:00 AM"}
+          </div>
+        )}
+
+        <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
           <Link
             href="/admissions#enquiry"
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#d97706] px-7 py-3.5 text-sm font-bold text-white shadow-xl transition hover:-translate-y-0.5 hover:bg-[#b45309]"

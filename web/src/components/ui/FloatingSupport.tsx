@@ -309,8 +309,8 @@ export function FloatingSupport() {
 
   return (
     <>
-      {/* floating AI help button — distinct Teal/Sapphire contrast */}
-      <div className="fixed right-4 bottom-20 z-50 lg:right-6 lg:bottom-6">
+      {/* floating AI help button — bottom-left on mobile (never overlaps Contact drop-up), bottom-right on desktop */}
+      <div className="fixed bottom-[84px] left-3 z-50 lg:right-6 lg:bottom-6 lg:left-auto">
         <motion.button
           whileHover={{ y: -2, scale: 1.03 }}
           whileTap={{ scale: 0.96 }}
@@ -354,7 +354,7 @@ export function FloatingSupport() {
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             role="dialog"
             aria-label="SNPS AI Help and Report"
-            className="fixed right-3 bottom-36 z-50 flex h-[min(545px,calc(100dvh-168px))] w-[calc(100vw-24px)] max-w-[390px] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-slate-950/25 lg:right-6 lg:bottom-24 lg:h-[min(545px,73vh)]"
+            className="fixed bottom-[146px] left-3 z-50 flex h-[min(545px,calc(100dvh-180px))] w-[calc(100vw-24px)] max-w-[390px] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-slate-950/25 lg:right-6 lg:bottom-24 lg:left-auto lg:h-[min(545px,73vh)]"
           >
             {/* header */}
             <div

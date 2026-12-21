@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { NoticeTicker } from "@/components/home/NoticeTicker";
@@ -13,8 +13,44 @@ import { SceneEntrance } from "@/components/story/SceneEntrance";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const CHAPTERS = [
+  { id: "scene-arrival", label: "Arrival" },
+  { id: "scene-welcome", label: "Heritage" },
+  { id: "scene-classroom", label: "Classroom" },
+  { id: "scene-activities", label: "Campus" },
+  { id: "scene-achievements", label: "Notices" },
+  { id: "scene-entrance", label: "Admissions" },
+];
+
 export function StoryWorld() {
   const rootRef = useRef<HTMLDivElement | null>(null);
+  const progressBarRef = useRef<HTMLDivElement | null>(null);
+  const [activeChapter, setActiveChapter] = useState("scene-arrival");
+
+  useEffect(() => {
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const total = doc.scrollHeight - window.innerHeight;
+      const pct = total > 0 ? Math.min(1, Math.max(0, window.scrollY / total)) : 0;
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${pct})`;
+      }
+
+      // track active chapter
+      const marker = window.scrollY + window.innerHeight * 0.42;
+      let current = CHAPTERS[0].id;
+      for (const ch of CHAPTERS) {
+        const el = document.getElementById(ch.id);
+        if (el && el.offsetTop <= marker) {
+          current = ch.id;
+        }
+      }
+      setActiveChapter(current);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -252,6 +288,53 @@ export function StoryWorld() {
 
   return (
     <div ref={rootRef} className="overflow-x-clip">
+      {/* Thin golden scroll progress bar on mobile/desktop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] bg-transparent"
+      >
+        <div
+          ref={progressBarRef}
+          className="h-full w-full origin-left bg-gradient-to-r from-[#7f1d1d] via-[#d97706] to-[#f59e0b]"
+          style={{ transform: "scaleX(0)" }}
+        />
+      </div>
+
+      {/* Quick Chapter Progress Dots (desktop right edge) */}
+      <nav
+        aria-label="Story chapters"
+        className="fixed top-1/2 right-4 z-30 hidden -translate-y-1/2 flex-col items-end gap-2.5 lg:flex"
+      >
+        {CHAPTERS.map((ch) => {
+          const active = activeChapter === ch.id;
+          return (
+            <a
+              key={ch.id}
+              href={`#${ch.id}`}
+              className="group flex items-center gap-2"
+              aria-label={`Jump to ${ch.label}`}
+            >
+              <span
+                className={`rounded-full px-2 py-0.5 text-[10px] font-bold shadow-sm transition ${
+                  active
+                    ? "bg-[#7f1d1d] text-amber-200 opacity-100"
+                    : "bg-white/90 text-stone-700 opacity-0 group-hover:opacity-100"
+                }`}
+              >
+                {ch.label}
+              </span>
+              <span
+                className={`rounded-full border transition-all ${
+                  active
+                    ? "h-3 w-3 border-white bg-[#d97706] shadow"
+                    : "h-2.5 w-2.5 border-stone-400/70 bg-white/80 group-hover:border-[#7f1d1d]"
+                }`}
+              />
+            </a>
+          );
+        })}
+      </nav>
+
       {/* Curved live notice pill tucked gracefully over the top sky */}
       <div className="relative">
         <div className="absolute inset-x-0 top-3 z-30">
