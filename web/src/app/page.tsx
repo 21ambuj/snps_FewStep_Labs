@@ -52,28 +52,27 @@ export default function HomePage() {
         <HeroCarousel />
       </div>
 
-      <section id="stats" className="relative z-10 mx-auto max-w-7xl scroll-mt-24 px-4 py-10 sm:px-6 lg:px-8">
+      <section id="stats" className="relative z-10 mx-auto max-w-7xl scroll-mt-24 px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
         <FadeUp>
-          <div className="grid grid-cols-2 gap-4 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-lg shadow-slate-900/5 sm:p-8 lg:grid-cols-4 lg:gap-8">
+          <div className="grid grid-cols-2 gap-4 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:gap-6 sm:rounded-3xl sm:p-7 lg:grid-cols-4 lg:gap-8">
             {STATS.map((stat, idx) => {
               const accents = [
-                "text-[#1e293b] border-t-[#d97706]",
-                "text-[#1e293b] border-t-[#1e293b]",
+                "text-[#7f1d1d] border-t-[#d97706]",
+                "text-[#7f1d1d] border-t-[#7f1d1d]",
                 "text-[#b45309] border-t-[#d97706]",
-                "text-[#1e293b] border-t-[#1e293b]",
+                "text-[#7f1d1d] border-t-[#7f1d1d]",
               ];
               return (
                 <div
                   key={stat.label}
-                  className={`relative flex flex-col border-t-4 pt-4 ${accents[idx % accents.length]}`}
+                  className={`relative flex flex-col border-t-3 pt-3 sm:border-t-4 sm:pt-4 ${accents[idx % accents.length]}`}
                 >
-                  <div className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+                  <div className="font-display text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
                     <AnimatedCounter value={stat.value} suffix={stat.suffix} />
                   </div>
-                  <div className="mt-1 text-sm font-semibold text-[#1c1917]">
+                  <div className="mt-1 text-xs font-semibold text-[#1c1917] sm:text-sm">
                     {stat.label}
                   </div>
-                  <div className="mt-0.5 text-xs text-stone-500">{stat.detail}</div>
                 </div>
               );
             })}

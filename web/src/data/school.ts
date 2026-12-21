@@ -77,9 +77,9 @@ export const HERO_SLIDES = [
   {
     id: "heritage",
     eyebrow: "Established June 1998 • Mirzapur, U.P.",
-    headline: "Shaping Confident Scholars & Responsible Citizens",
+    headline: "S.N. Public School, Mirzapur",
     description:
-      "Rooted in military discipline and Indian values, S.N. Public School blends CBSE 10+2 academic rigor with smart classrooms, holistic skills, and residential care.",
+      "CBSE 10+2 schooling with smart classrooms, strong discipline, and Indian values — serving families across Mirzapur since 1998.",
     primaryCta: { label: "Admissions Open 2026–27", href: "/admissions" },
     secondaryCta: { label: "Explore Campus", href: "/campus" },
     badge: "CBSE All India Scheme • 10+2",
@@ -90,7 +90,7 @@ export const HERO_SLIDES = [
   {
     id: "academics",
     eyebrow: "Modern Pedagogy • Smart Learning",
-    headline: "Every Child Discovers Their True Potential",
+    headline: "Smart Classrooms & Practical Learning",
     description:
       "Interactive smart classes, dedicated computer education, guided library hours, and structured assessment prepare learners for board excellence and life beyond exams.",
     primaryCta: { label: "View Academics", href: "/academics" },
@@ -103,7 +103,7 @@ export const HERO_SLIDES = [
   {
     id: "hostel",
     eyebrow: "Two Campuses • Safe Hostel Living",
-    headline: "A Disciplined Home Away From Home",
+    headline: "Safe, Structured Hostel Living",
     description:
       "Serving families across Musaffarganj, Lohandi, and neighboring districts with supervised hostel living, medical care, balanced routines, and character mentorship.",
     primaryCta: { label: "Hostel & Facilities", href: "/campus#hostel" },

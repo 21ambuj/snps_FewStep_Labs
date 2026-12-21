@@ -3,17 +3,11 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { HERO_SLIDES } from "@/data/school";
 import { CampusVisual } from "@/components/ui/CampusVisual";
 
 const SLIDE_DURATION_MS = 6000;
-
-const SLIDE_BACKDROPS = [
-  "from-[#450a0a] via-[#7f1d1d] to-[#991b1b]",
-  "from-[#3b0a0a] via-[#6b1414] to-[#7f1d1d]",
-  "from-[#450a0a] via-[#781d1d] to-[#b45309]",
-];
 
 const VISUAL_TONES: Array<"navy" | "crimson" | "gold"> = [
   "navy",
@@ -40,60 +34,47 @@ export function HeroCarousel() {
 
   return (
     <section
-      className="relative overflow-hidden text-white"
+      className="relative overflow-hidden border-b border-stone-200 bg-white text-[#1c1917]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       aria-label="S.N. Public School highlights"
     >
-      {/* smooth gradient backdrop with zero continuous repaint overhead */}
-      <div
-        className={`absolute inset-0 bg-gradient-to-br transition-colors duration-700 ${SLIDE_BACKDROPS[index]}`}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 86% 18%, rgba(251,191,36,0.22), transparent 42%), radial-gradient(circle at 12% 84%, rgba(217,119,6,0.18), transparent 46%)",
-        }}
-      />
-
-      <div className="relative mx-auto max-w-7xl px-4 pt-20 pb-14 sm:px-6 sm:pt-24 sm:pb-16 lg:px-8 lg:pt-24 lg:pb-20">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* Left clean animated copy */}
+      <div className="mx-auto max-w-7xl px-4 pt-18 pb-10 sm:px-6 sm:pt-22 sm:pb-14 lg:px-8 lg:pt-24 lg:pb-16">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14">
+          {/* Copy */}
           <div className="lg:col-span-6">
             <AnimatePresence mode="wait">
               <motion.div
                 key={slide.id}
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               >
-                <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-semibold text-amber-200 ring-1 ring-white/25">
-                  <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+                <span className="inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1 text-[11px] font-semibold text-[#7f1d1d] ring-1 ring-amber-200 sm:text-xs">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#d97706]" />
                   CBSE 10+2 • Mirzapur • Est. 1998
                 </span>
 
-                <h1 className="mt-5 font-display text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[56px]">
+                <h1 className="mt-4 font-display text-[28px] font-bold leading-[1.16] tracking-tight text-[#7f1d1d] sm:text-4xl lg:text-[52px] lg:leading-[1.08]">
                   {slide.headline}
                 </h1>
 
-                <p className="mt-4 max-w-lg text-base leading-relaxed text-stone-100 sm:text-lg">
+                <p className="mt-3 max-w-lg text-[13.5px] leading-relaxed text-stone-600 sm:mt-4 sm:text-base lg:text-lg">
                   {slide.description}
                 </p>
 
-                <div className="mt-8 flex flex-wrap items-center gap-3">
+                <div className="mt-6 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
                   <Link
                     href={slide.primaryCta.href}
-                    className="group inline-flex items-center gap-2 rounded-xl bg-[#d97706] px-6 py-3.5 text-sm font-bold text-white shadow-xl shadow-black/20 transition hover:-translate-y-0.5 hover:bg-[#b45309]"
+                    className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#d97706] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#b45309] sm:px-6 sm:py-3.5"
                   >
                     {slide.primaryCta.label}
                     <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
                   </Link>
                   <Link
                     href={slide.secondaryCta.href}
-                    className="inline-flex items-center gap-2 rounded-xl bg-white/12 px-6 py-3.5 text-sm font-semibold text-white ring-1 ring-white/30 transition hover:-translate-y-0.5 hover:bg-white/20"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-stone-300 bg-white px-5 py-3 text-sm font-semibold text-[#1c1917] transition hover:border-[#7f1d1d] hover:text-[#7f1d1d] sm:px-6 sm:py-3.5"
                   >
                     {slide.secondaryCta.label}
                   </Link>
@@ -102,7 +83,7 @@ export function HeroCarousel() {
             </AnimatePresence>
 
             {/* Minimal slide controls */}
-            <div className="mt-10 flex items-center gap-4">
+            <div className="mt-7 flex items-center justify-between gap-4 sm:mt-9 sm:justify-start">
               <div className="flex items-center gap-2">
                 {HERO_SLIDES.map((s, i) => (
                   <button
@@ -112,8 +93,8 @@ export function HeroCarousel() {
                     aria-label={`Slide ${i + 1}: ${s.visualTitle}`}
                     className={`h-2 rounded-full transition-all ${
                       i === index
-                        ? "w-9 bg-amber-400"
-                        : "w-2 bg-white/35 hover:bg-white/60"
+                        ? "w-8 bg-[#7f1d1d]"
+                        : "w-2 bg-stone-300 hover:bg-stone-400"
                     }`}
                   />
                 ))}
@@ -123,7 +104,7 @@ export function HeroCarousel() {
                   type="button"
                   onClick={prev}
                   aria-label="Previous slide"
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white/12 text-white ring-1 ring-white/20 transition hover:bg-white/25"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-stone-200 bg-white text-stone-700 transition hover:border-[#7f1d1d] hover:text-[#7f1d1d]"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -131,7 +112,7 @@ export function HeroCarousel() {
                   type="button"
                   onClick={next}
                   aria-label="Next slide"
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white/12 text-white ring-1 ring-white/20 transition hover:bg-white/25"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-stone-200 bg-white text-stone-700 transition hover:border-[#7f1d1d] hover:text-[#7f1d1d]"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -139,30 +120,28 @@ export function HeroCarousel() {
             </div>
           </div>
 
-          {/* Right crisp showcase visual */}
+          {/* Showcase Visual */}
           <div className="lg:col-span-6">
-            <div className="rounded-3xl bg-white/10 p-2 shadow-2xl shadow-black/30 ring-1 ring-white/20">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={slide.id + "-visual"}
-                  initial={{ opacity: 0, scale: 0.98 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.99 }}
-                  transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <CampusVisual
-                    title={slide.visualTitle}
-                    subtitle={slide.badge}
-                    tone={VISUAL_TONES[index]}
-                    iconName={
-                      index === 0 ? "building" : index === 1 ? "monitor" : "bed"
-                    }
-                    showPlaceholderHint={false}
-                    className="aspect-[16/11] w-full rounded-2xl"
-                  />
-                </motion.div>
-              </AnimatePresence>
-            </div>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={slide.id + "-visual"}
+                initial={{ opacity: 0, scale: 0.985 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.99 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <CampusVisual
+                  title={slide.visualTitle}
+                  subtitle={slide.badge}
+                  tone={VISUAL_TONES[index]}
+                  iconName={
+                    index === 0 ? "building" : index === 1 ? "monitor" : "bed"
+                  }
+                  showPlaceholderHint={false}
+                  className="aspect-[16/10] w-full rounded-2xl shadow-xl shadow-stone-900/10 sm:rounded-3xl"
+                />
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </div>

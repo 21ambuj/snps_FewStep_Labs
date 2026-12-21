@@ -318,7 +318,11 @@ export function FloatingSupport() {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? "Close SNPS AI Help" : "Open SNPS AI Help and Report"}
-          className="relative flex items-center gap-2.5 rounded-full border border-white/30 bg-gradient-to-r from-[#0f766e] via-[#0e7490] to-[#1d4ed8] p-2 pr-4 text-white shadow-xl shadow-slate-900/30 transition sm:pr-5"
+          style={{
+            background:
+              "linear-gradient(135deg, #0f766e 0%, #0e7490 52%, #1d4ed8 100%)",
+          }}
+          className="relative flex items-center gap-2.5 rounded-full border-2 border-white bg-[#0f766e] p-2 pr-4 text-white shadow-[0_10px_28px_rgba(15,23,42,0.38)] transition sm:pr-5"
         >
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/30">
             {open ? (
@@ -353,7 +357,13 @@ export function FloatingSupport() {
             className="fixed right-3 bottom-36 z-50 flex h-[min(545px,calc(100dvh-168px))] w-[calc(100vw-24px)] max-w-[390px] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-slate-950/25 lg:right-6 lg:bottom-24 lg:h-[min(545px,73vh)]"
           >
             {/* header */}
-            <div className="flex items-center justify-between gap-3 bg-gradient-to-r from-[#0f766e] via-[#0e7490] to-[#1d4ed8] px-4 py-3.5 text-white">
+            <div
+              style={{
+                background:
+                  "linear-gradient(135deg, #0f766e 0%, #0e7490 52%, #1d4ed8 100%)",
+              }}
+              className="flex items-center justify-between gap-3 bg-[#0f766e] px-4 py-3.5 text-white"
+            >
               <div className="flex items-center gap-2.5">
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 ring-1 ring-amber-300/40">
                   <SnpsAiMark className="h-7 w-7" />
