@@ -155,16 +155,34 @@ export function StoryWorld() {
         }
       );
 
-      // Playground bouncing football & cheering arm
-      gsap.to('[data-story="playground-ball"]', {
-        y: -28,
-        x: 34,
-        rotation: 160,
-        duration: 1.25,
-        repeat: -1,
-        yoyo: true,
-        ease: "power2.out",
-      });
+      // Playground football rally: rolls fast off each kick along the grass, naturally decelerating
+      const ball = root.querySelector('[data-story="playground-ball"]');
+      const ballSpin = root.querySelector('[data-story="ball-spin"]');
+      const p1Leg = root.querySelector('[data-story="p1-kick-leg"]');
+      const p2Leg = root.querySelector('[data-story="p2-kick-leg"]');
+
+      if (ball && ballSpin && p1Leg && p2Leg) {
+        gsap.set(ball, { x: 178, y: 252 });
+        gsap.set(ballSpin, { rotation: 0, svgOrigin: "14 14" });
+        const rally = gsap.timeline({ repeat: -1 });
+        rally
+          // Kid 1 winds leg back and strikes
+          .to(p1Leg, { rotation: 22, svgOrigin: "29 60", duration: 0.2, ease: "power1.in" })
+          .to(p1Leg, { rotation: -32, svgOrigin: "29 60", duration: 0.12, ease: "power3.out" })
+          // Ball rolls along the ground: fast start -> natural friction slowdown (power3.out)
+          .to(ball, { x: 342, y: 252, duration: 1.15, ease: "power3.out" }, "<0.05")
+          .to(ballSpin, { rotation: 540, svgOrigin: "14 14", duration: 1.15, ease: "power3.out" }, "<")
+          // Subtle follow-through return of Kid 1 leg
+          .to(p1Leg, { rotation: 0, svgOrigin: "29 60", duration: 0.35, ease: "sine.out" }, "-=0.8")
+          // Kid 2 winds leg back and strikes back
+          .to(p2Leg, { rotation: -22, svgOrigin: "21 58", duration: 0.2, ease: "power1.in" })
+          .to(p2Leg, { rotation: 32, svgOrigin: "21 58", duration: 0.12, ease: "power3.out" })
+          // Ball rolls fast back left -> naturally slows down at Kid 1's foot
+          .to(ball, { x: 178, y: 252, duration: 1.15, ease: "power3.out" }, "<0.05")
+          .to(ballSpin, { rotation: 0, svgOrigin: "14 14", duration: 1.15, ease: "power3.out" }, "<")
+          // Subtle follow-through return of Kid 2 leg
+          .to(p2Leg, { rotation: 0, svgOrigin: "21 58", duration: 0.35, ease: "sine.out" }, "-=0.8");
+      }
       gsap.to('[data-story="player-2-arm"]', {
         rotation: -18,
         svgOrigin: "33 40",

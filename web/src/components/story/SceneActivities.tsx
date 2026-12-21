@@ -45,11 +45,15 @@ export function SceneActivities() {
               <StorybookTree x={68} y={248} scale={0.95} variant="round" />
               <StorybookTree x={552} y={240} scale={0.78} variant="layered" alt />
 
-              {/* Kid 1 running toward ball */}
+              {/* Kid 1 kicking ball to Kid 2 */}
               <g data-story="player-1" transform="translate(136, 178)">
                 <ellipse cx="26" cy="96" rx="18" ry="4" fill="rgba(28,25,23,0.18)" />
-                <path d="M26 62 L18 82 L10 92" stroke="#1e293b" strokeWidth="7" strokeLinecap="round" />
-                <path d="M28 62 L38 78 L44 90" stroke="#334155" strokeWidth="7" strokeLinecap="round" />
+                {/* standing leg */}
+                <path d="M24 60 L20 82 L16 92" stroke="#1e293b" strokeWidth="7" strokeLinecap="round" />
+                {/* kicking leg pivoted at hip */}
+                <g data-story="p1-kick-leg">
+                  <path d="M29 60 L35 78 L41 90" stroke="#334155" strokeWidth="7" strokeLinecap="round" />
+                </g>
                 <path d="M18 38 Q27 35 35 38 L36 62 H18 Z" fill="#7f1d1d" />
                 <path d="M20 42 L10 52" stroke="#f4cfa8" strokeWidth="5.5" strokeLinecap="round" />
                 <path d="M33 42 L44 50" stroke="#f4cfa8" strokeWidth="5.5" strokeLinecap="round" />
@@ -57,13 +61,17 @@ export function SceneActivities() {
                 <path d="M16.5 22 C17 12 36 12 37.5 22 Z" fill="#1c1917" />
               </g>
 
-              {/* Kid 2 cheering / waiting */}
+              {/* Kid 2 kicking ball back to Kid 1 */}
               <g data-story="player-2" transform="translate(352, 184)">
                 <ellipse cx="24" cy="90" rx="16" ry="4" fill="rgba(28,25,23,0.18)" />
-                <path d="M21 58 L19 86" stroke="#1e293b" strokeWidth="6.5" strokeLinecap="round" />
+                {/* kicking leg pivoted at hip */}
+                <g data-story="p2-kick-leg">
+                  <path d="M21 58 L15 76 L11 86" stroke="#1e293b" strokeWidth="6.5" strokeLinecap="round" />
+                </g>
+                {/* standing leg */}
                 <path d="M29 58 L32 86" stroke="#1e293b" strokeWidth="6.5" strokeLinecap="round" />
                 <path d="M16 36 Q25 34 34 36 L35 60 H15 Z" fill="#d97706" />
-                <g data-story="player-2-arm" style={{ transformOrigin: "33px 40px" }}>
+                <g data-story="player-2-arm">
                   <path d="M33 40 L44 24" stroke="#f4cfa8" strokeWidth="5.2" strokeLinecap="round" />
                 </g>
                 <path d="M16 40 L8 50" stroke="#f4cfa8" strokeWidth="5.2" strokeLinecap="round" />
@@ -71,10 +79,13 @@ export function SceneActivities() {
                 <path d="M15 21 C16 11 34 11 35 21 Z" fill="#1c1917" />
               </g>
 
-              {/* Animated bouncing football */}
-              <g data-story="playground-ball" transform="translate(262, 246)">
-                <circle cx="14" cy="14" r="12" fill="#ffffff" stroke="#1c1917" strokeWidth="2" />
-                <polygon points="14,7 19,11 17,17 11,17 9,11" fill="#1c1917" />
+              {/* Animated football rolled back and forth between Kid 1 and Kid 2 */}
+              <g data-story="playground-ball" transform="translate(178, 252)">
+                <ellipse cx="14" cy="27" rx="11" ry="2.8" fill="rgba(28,25,23,0.22)" />
+                <g data-story="ball-spin">
+                  <circle cx="14" cy="14" r="12" fill="#ffffff" stroke="#1c1917" strokeWidth="2" />
+                  <polygon points="14,7 19,11 17,17 11,17 9,11" fill="#1c1917" />
+                </g>
               </g>
             </svg>
           </div>
@@ -82,7 +93,7 @@ export function SceneActivities() {
           {/* Open Storytelling Text + Inline Facilities (zero boxed cards!) */}
           <div data-story="activities-text" className="order-1 lg:order-2 lg:col-span-6">
             <p className="text-xs font-bold tracking-[0.2em] text-[#15803d] uppercase">
-              Chapter 03 • Beyond Books
+              Beyond Books
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold leading-tight text-[#450a0a] sm:text-4xl lg:text-5xl">
               Sports, Skills &amp; Safe Hostel Life

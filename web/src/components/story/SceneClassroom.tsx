@@ -19,7 +19,7 @@ export function SceneClassroom() {
         {/* Scene header floating directly over warm plaster wall */}
         <div data-story="classroom-header" className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-bold tracking-[0.2em] text-[#7f1d1d] uppercase">
-            Chapter 02 • Inside the Classroom
+            Inside the Classroom
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#450a0a] sm:text-4xl lg:text-5xl">
             Curiosity Meets Smart Learning
@@ -96,12 +96,76 @@ export function SceneClassroom() {
               className="mx-auto block w-full max-w-md"
               aria-hidden="true"
             >
-              {/* sunny classroom window */}
-              <rect x="28" y="20" width="110" height="120" rx="8" fill="#bae6fd" stroke="#78350f" strokeWidth="6" />
-              <line x1="83" y1="20" x2="83" y2="140" stroke="#78350f" strokeWidth="4" />
-              <line x1="28" y1="80" x2="138" y2="80" stroke="#78350f" strokeWidth="4" />
-              {/* soft floating sunbeam */}
-              <polygon points="34,136 132,136 240,320 70,320" fill="#fef08a" opacity="0.22" />
+              {/* Classic wooden-framed blackboard with math formula */}
+              <g>
+                <rect
+                  x="16"
+                  y="18"
+                  width="196"
+                  height="118"
+                  rx="7"
+                  fill="#1f2937"
+                  stroke="#78350f"
+                  strokeWidth="8"
+                />
+                {/* subtle slate chalk smudge */}
+                <rect
+                  x="22"
+                  y="24"
+                  width="184"
+                  height="106"
+                  rx="3"
+                  fill="none"
+                  stroke="rgba(255,255,255,0.08)"
+                  strokeWidth="1.5"
+                />
+                <text
+                  x="114"
+                  y="47"
+                  textAnchor="middle"
+                  fill="#fde68a"
+                  fontSize="10.5"
+                  fontWeight="700"
+                  letterSpacing="1.2"
+                  fontFamily="system-ui, sans-serif"
+                >
+                  MATHS IDENTITY
+                </text>
+                <text
+                  x="114"
+                  y="78"
+                  textAnchor="middle"
+                  fill="#f8fafc"
+                  fontSize="16"
+                  fontWeight="700"
+                  fontFamily="Georgia, serif"
+                >
+                  (a + b)² = a² + b² + 2ab
+                </text>
+                <line
+                  x1="44"
+                  y1="92"
+                  x2="184"
+                  y2="92"
+                  stroke="rgba(255,255,255,0.22)"
+                  strokeWidth="1"
+                  strokeDasharray="4 4"
+                />
+                <text
+                  x="114"
+                  y="112"
+                  textAnchor="middle"
+                  fill="#cbd5e1"
+                  fontSize="12"
+                  fontFamily="Georgia, serif"
+                >
+                  (a − b)² = a² + b² − 2ab
+                </text>
+                {/* chalk tray */}
+                <rect x="28" y="138" width="172" height="6" rx="2" fill="#5c2b10" />
+                <rect x="52" y="134" width="22" height="4" rx="1.5" fill="#f8fafc" />
+                <rect x="80" y="134" width="16" height="4" rx="1.5" fill="#fbbf24" />
+              </g>
 
               {/* Floating educational symbols */}
               <g className="story-float-soft">

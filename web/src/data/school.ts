@@ -61,7 +61,7 @@ export const SCHOOL = {
 // Edit your developer details here — shown in the Footer "Developer" modal.
 export const DEVELOPER = {
   company: "FewStep Labs",
-  byline: "FewStep Labs by Ambuj Maurya",
+  byline: "FewStep Labs - Ambuj Maurya",
   name: "Ambuj Maurya",
   role: "Full-Stack Web & Modern App Development",
   website: "https://fewsteplabs.in",

@@ -70,7 +70,7 @@ export function SceneWelcome() {
           {/* Floating Editorial Story Text (no card box!) */}
           <div data-story="welcome-text" className="lg:col-span-7">
             <p className="text-xs font-bold tracking-[0.2em] text-amber-300 uppercase">
-              Chapter 01 • Our Heritage
+              Our Heritage
             </p>
             <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
               Founded on Discipline, Built With Care

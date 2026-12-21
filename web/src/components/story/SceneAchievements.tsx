@@ -41,7 +41,7 @@ export function SceneAchievements() {
           {/* Open Milestones + Parent Voice */}
           <div data-story="achievements-left" className="lg:col-span-6">
             <p className="text-xs font-bold tracking-[0.2em] text-[#7f1d1d] uppercase">
-              Chapter 04 • Milestones &amp; Trust
+              Milestones &amp; Trust
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold leading-tight text-[#450a0a] sm:text-4xl lg:text-5xl">
               Decades of Discipline &amp; Results
