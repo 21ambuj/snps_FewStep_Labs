@@ -57,21 +57,21 @@ export function PageLoader() {
           aria-label="Loading page"
           className="fixed inset-0 z-[120] flex flex-col items-center justify-center bg-[#fafaf9]"
         >
-          <div className="relative flex h-24 w-24 items-center justify-center sm:h-28 sm:w-28">
+          <div className="relative flex h-32 w-32 items-center justify-center sm:h-36 sm:w-36">
             <span
               aria-hidden="true"
-              className="absolute inset-0 rounded-full border-[3.5px] border-stone-200"
+              className="absolute inset-0 rounded-full border-4 border-stone-200"
             />
             <span
               aria-hidden="true"
-              className="absolute inset-0 animate-spin rounded-full border-[3.5px] border-transparent border-t-[#7f1d1d] border-r-[#d97706]"
+              className="absolute inset-0 animate-spin rounded-full border-4 border-transparent border-t-[#7f1d1d] border-r-[#d97706]"
               style={{ animationDuration: "0.9s" }}
             />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/snps-logo.png"
               alt="S.N. Public School"
-              className="relative z-10 h-16 w-16 object-contain drop-shadow-sm sm:h-18 sm:w-18"
+              className="relative z-10 h-24 w-24 object-contain drop-shadow-sm sm:h-28 sm:w-28"
             />
           </div>
 

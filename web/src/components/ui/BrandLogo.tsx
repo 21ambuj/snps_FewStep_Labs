@@ -19,10 +19,10 @@ export function BrandLogo({
 
   const logoSize =
     size === "sm"
-      ? "h-11 w-11 sm:h-12 sm:w-12"
+      ? "h-12 w-12 sm:h-14 sm:w-14"
       : size === "lg"
-        ? "h-16 w-16"
-        : "h-12 w-12 sm:h-13 sm:w-13";
+        ? "h-20 w-20"
+        : "h-14 w-14 sm:h-16 sm:w-16";
 
   const handleOpenPreview = (e: React.MouseEvent) => {
     e.preventDefault();
