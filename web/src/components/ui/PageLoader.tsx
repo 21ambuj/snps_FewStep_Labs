@@ -11,34 +11,37 @@ import { AnimatePresence, motion } from "framer-motion";
 export function PageLoader() {
   const pathname = usePathname();
   const [visible, setVisible] = useState(true);
-  const firstMountRef = useRef(true);
-  const prevPathRef = useRef(pathname);
+  const completedPathRef = useRef<string | null>(null);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    if (firstMountRef.current) {
-      firstMountRef.current = false;
-      prevPathRef.current = pathname;
-      const delay = prefersReduced ? 120 : 680;
-      const t = window.setTimeout(() => setVisible(false), delay);
-      return () => window.clearTimeout(t);
-    }
+    const isInitial = completedPathRef.current === null;
+    const hideDelay = isInitial
+      ? prefersReduced
+        ? 120
+        : 650
+      : prefersReduced
+        ? 120
+        : 450;
 
-    if (prevPathRef.current !== pathname) {
-      prevPathRef.current = pathname;
-      const showTimer = window.setTimeout(() => setVisible(true), 0);
-      const hideTimer = window.setTimeout(
-        () => setVisible(false),
-        prefersReduced ? 140 : 480
-      );
-      return () => {
-        window.clearTimeout(showTimer);
-        window.clearTimeout(hideTimer);
-      };
-    }
+    // Show loader immediately on route change; always schedule hide so React Strict Mode can never strand it
+    const showTimer =
+      !isInitial && completedPathRef.current !== pathname
+        ? window.setTimeout(() => setVisible(true), 0)
+        : null;
+
+    const hideTimer = window.setTimeout(() => {
+      completedPathRef.current = pathname;
+      setVisible(false);
+    }, hideDelay);
+
+    return () => {
+      if (showTimer !== null) window.clearTimeout(showTimer);
+      window.clearTimeout(hideTimer);
+    };
   }, [pathname]);
 
   return (
@@ -54,20 +57,16 @@ export function PageLoader() {
           aria-label="Loading page"
           className="fixed inset-0 z-[120] flex flex-col items-center justify-center bg-[#fafaf9]"
         >
-          {/* Circular loader ring with official logo centered inside */}
           <div className="relative flex h-24 w-24 items-center justify-center sm:h-28 sm:w-28">
-            {/* Soft static track ring */}
             <span
               aria-hidden="true"
               className="absolute inset-0 rounded-full border-[3.5px] border-stone-200"
             />
-            {/* Spinning maroon & gold arc */}
             <span
               aria-hidden="true"
               className="absolute inset-0 animate-spin rounded-full border-[3.5px] border-transparent border-t-[#7f1d1d] border-r-[#d97706]"
               style={{ animationDuration: "0.9s" }}
             />
-            {/* Official logo inside */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/snps-logo.png"
