@@ -10,26 +10,11 @@ export function SceneWelcome() {
     <section
       id="scene-welcome"
       data-scene="welcome"
-      className="relative overflow-hidden bg-gradient-to-b from-[#14532d] via-[#1c6b3a] to-[#e9e3d5] py-16 text-white sm:py-24"
+      className="relative overflow-hidden bg-gradient-to-b from-[#14532d] via-[#165c32] to-[#0f3f24] pt-16 text-white sm:pt-24"
     >
-      {/* Subtle organic lawn-to-courtyard curved horizon */}
-      <svg
-        viewBox="0 0 1440 160"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 w-full sm:h-36"
-        aria-hidden="true"
-      >
-        <path
-          d="M0 90 Q360 10 720 70 T1440 40 V160 H0 Z"
-          fill="#f6efe2"
-        />
-        <path
-          d="M0 116 Q380 56 760 108 T1440 82 V160 H0 Z"
-          fill="#efe7d8"
-        />
-      </svg>
+      {/* Content sits comfortably over rich dark green with high contrast */}
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           {/* Illustrated Heritage Emblem Arch */}
           <div
@@ -130,6 +115,22 @@ export function SceneWelcome() {
           </div>
         </div>
       </div>
+      {/* Smooth curved cream transition placed strictly BELOW all text */}
+      <svg
+        viewBox="0 0 1440 120"
+        preserveAspectRatio="none"
+        className="pointer-events-none block h-16 w-full sm:h-24"
+        aria-hidden="true"
+      >
+        <path
+          d="M0 72 Q360 10 720 58 T1440 34 V120 H0 Z"
+          fill="#f6efe2"
+        />
+        <path
+          d="M0 92 Q380 42 760 88 T1440 68 V120 H0 Z"
+          fill="#efe7d8"
+        />
+      </svg>
     </section>
   );
 }

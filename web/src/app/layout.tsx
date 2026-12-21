@@ -7,6 +7,7 @@ import { Footer } from "@/components/layout/Footer";
 import { MobileQuickPill } from "@/components/layout/MobileQuickPill";
 import { FloatingSupport } from "@/components/ui/FloatingSupport";
 import { UrgentAlertModal } from "@/components/ui/UrgentAlertModal";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { SCHOOL } from "@/data/school";
 
 const outfit = Outfit({
@@ -62,6 +63,7 @@ export default function RootLayout({
     <html lang="en" className={`${outfit.variable} ${jakarta.variable}`}>
       <body className="flex min-h-screen flex-col bg-surface font-sans text-slate-900 antialiased">
         <SiteProvider>
+          <PageLoader />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
