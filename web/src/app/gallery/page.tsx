@@ -69,7 +69,7 @@ export default function GalleryPage() {
         badge={`${gallery.length} Gallery Items`}
       />
 
-      <section className="py-12 sm:py-16">
+      <section className="py-5 sm:py-7">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Album Filter Pills */}
           <div className="flex flex-wrap items-center gap-2">

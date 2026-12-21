@@ -36,12 +36,22 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [openPath, setOpenPath] = useState<string | null>(null);
   const [bellOpen, setBellOpen] = useState(false);
+  const [todayStr, setTodayStr] = useState("");
   const mobileOpen = openPath === pathname;
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setTodayStr(new Date().toISOString().slice(0, 10));
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const publishedNotices = notices
     .filter((n) => n.isPublished)
     .sort((a, b) => Number(Boolean(b.isUrgent)) - Number(Boolean(a.isUrgent)) || b.date.localeCompare(a.date));
-  const urgentCount = publishedNotices.filter((n) => n.isUrgent).length;
+  const todayCount = todayStr
+    ? publishedNotices.filter((n) => n.date === todayStr).length
+    : 0;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -56,12 +66,12 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 w-full">
       {/* Top Utility Bar */}
-      <div className="bg-navy-950 text-slate-200">
+      <div className="bg-slate-950 text-slate-200">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 text-xs sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span className="hidden items-center gap-1.5 text-slate-300 md:inline-flex">
               <MapPin className="h-3.5 w-3.5 text-amber-400" />
-              Musaffarganj &amp; Lohandi, Mirzapur
+              Lohandi, Mirzapur
             </span>
             <a
               href={`tel:+91${SCHOOL.phones[0]}`}
@@ -133,7 +143,7 @@ export function Navbar() {
                   href={link.href}
                   className={`relative rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                     active
-                      ? "bg-red-50 text-red-700"
+                      ? "bg-amber-50 text-[#7f1d1d]"
                       : "text-slate-700 hover:bg-slate-100 hover:text-slate-950"
                   }`}
                 >
@@ -141,7 +151,7 @@ export function Navbar() {
                   {active && (
                     <motion.span
                       layoutId="nav-active-dot"
-                      className="absolute bottom-1 left-1/2 h-1 w-4 -translate-x-1/2 rounded-full bg-red-600"
+                      className="absolute bottom-1 left-1/2 h-1 w-4 -translate-x-1/2 rounded-full bg-[#d97706]"
                     />
                   )}
                 </Link>
@@ -157,12 +167,12 @@ export function Navbar() {
                 onClick={() => setBellOpen((v) => !v)}
                 aria-expanded={bellOpen}
                 aria-label="Open latest school notifications"
-                className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:border-crimson-200 hover:bg-red-50 hover:text-crimson-600"
+                className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:border-crimson-200 hover:bg-amber-50 hover:text-crimson-600"
               >
                 <Bell className="h-[18px] w-[18px]" />
-                {publishedNotices.length > 0 && (
+                {todayCount > 0 && (
                   <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-crimson-600 px-1 text-[10px] font-bold text-white ring-2 ring-white">
-                    {urgentCount > 0 ? urgentCount : publishedNotices.length}
+                    {todayCount}
                   </span>
                 )}
               </button>
@@ -196,7 +206,7 @@ export function Navbar() {
                             <span
                               className={`rounded-full px-2 py-0.5 ${
                                 n.isUrgent
-                                  ? "bg-red-100 text-crimson-700"
+                                  ? "bg-amber-100 text-crimson-700"
                                   : "bg-slate-100 text-slate-600"
                               }`}
                             >
@@ -237,7 +247,7 @@ export function Navbar() {
                     <Link
                       href="/notices"
                       onClick={() => setBellOpen(false)}
-                      className="block border-t border-slate-100 bg-slate-50 py-2.5 text-center text-xs font-bold text-crimson-600 hover:bg-red-50"
+                      className="block border-t border-slate-100 bg-slate-50 py-2.5 text-center text-xs font-bold text-crimson-600 hover:bg-amber-50"
                     >
                       View All Notices →
                     </Link>
@@ -290,7 +300,7 @@ export function Navbar() {
                         href={link.href}
                         className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition ${
                           active
-                            ? "bg-red-50 text-red-700"
+                            ? "bg-amber-50 text-[#7f1d1d]"
                             : "text-slate-700 hover:bg-slate-50"
                         }`}
                       >

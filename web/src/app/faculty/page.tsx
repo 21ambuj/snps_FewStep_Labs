@@ -25,7 +25,7 @@ const DEPARTMENTS: Array<"All" | Department> = [
 
 const AVATAR_TONE: Record<FacultyMember["tone"], string> = {
   navy: "from-navy-900 to-navy-700",
-  crimson: "from-crimson-700 to-red-500",
+  crimson: "from-[#1e293b] to-[#d97706]",
   gold: "from-amber-700 to-amber-500",
   teal: "from-teal-800 to-teal-600",
   indigo: "from-indigo-900 to-indigo-600",
@@ -71,7 +71,7 @@ export default function FacultyPage() {
         badge={`${faculty.filter((f) => f.isActive).length} Active Profiles`}
       />
 
-      <section className="py-12 sm:py-16">
+      <section className="py-5 sm:py-7">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Controls */}
           <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm lg:flex-row lg:items-center lg:justify-between">

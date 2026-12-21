@@ -103,12 +103,12 @@ export function SectionHeading({
         className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold tracking-wider uppercase ${
           light
             ? "bg-white/10 text-amber-300 ring-1 ring-white/15"
-            : "bg-red-50 text-red-700 ring-1 ring-red-200/70"
+            : "bg-amber-50 text-[#1e293b] ring-1 ring-amber-200/70"
         }`}
       >
         <span
           className={`h-1.5 w-1.5 rounded-full ${
-            light ? "bg-amber-400" : "bg-red-600"
+            light ? "bg-amber-400" : "bg-[#d97706]"
           }`}
         />
         {eyebrow}
@@ -134,47 +134,24 @@ export function SectionHeading({
 }
 
 export function PageHeroBanner({
-  eyebrow,
   title,
   description,
-  badge,
-  children,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description: string;
   badge?: string;
   children?: React.ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden bg-navy-900 py-14 text-white sm:py-20">
-      <div className="pointer-events-none absolute inset-0 bg-heritage-texture" />
-      <div className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-red-700/25 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-amber-500/15 blur-3xl" />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-amber-300 uppercase ring-1 ring-white/15 backdrop-blur-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-              {eyebrow}
-            </div>
-            <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
-              {title}
-            </h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              {description}
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            {badge && (
-              <span className="rounded-xl bg-white/10 px-4 py-2 text-xs font-semibold text-white ring-1 ring-white/20 backdrop-blur-sm">
-                {badge}
-              </span>
-            )}
-            {children}
-          </div>
-        </div>
-      </div>
-    </section>
+    <div className="mx-auto max-w-7xl px-4 pt-6 pb-2 sm:px-6 lg:px-8">
+      <h1 className="font-display text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">
+        {title}
+      </h1>
+      <div className="mt-2 h-1 w-14 rounded-full bg-gradient-to-r from-[#1e293b] to-[#d97706]" />
+      <p className="mt-2 max-w-2xl text-sm text-slate-600">
+        {description}
+      </p>
+    </div>
   );
 }

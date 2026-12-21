@@ -55,23 +55,16 @@ export default function AboutPage() {
   return (
     <div>
       <PageHeroBanner
-        eyebrow="About Our Institution"
-        title="Over Two Decades of Disciplined Excellence"
-        description={`Founded in ${SCHOOL.foundedLabel} by ${SCHOOL.founder}, ${SCHOOL.fullName} provides modern CBSE 10+2 education enriched with strong Indian values.`}
-        badge="CBSE 10+2 • Est. 1998"
+        title="About S.N. Public School"
+        description={`Founded in ${SCHOOL.foundedLabel} by ${SCHOOL.founder} — modern CBSE 10+2 education enriched with Indian values.`}
       />
 
       {/* History & Identity */}
-      <section className="py-14 sm:py-20">
+      <section className="py-5 sm:py-7">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <FadeUp className="lg:col-span-6">
-              <SectionHeading
-                eyebrow="Our Heritage"
-                title="Rooted in Values, Open to All"
-                description="Providing quality modern education opportunities to young learners from all walks of life—irrespective of caste, creed, religion, or location."
-              />
-              <div className="mt-6 space-y-4 text-sm leading-relaxed text-slate-600 sm:text-base">
+              <div className="space-y-4 text-sm leading-relaxed text-slate-600 sm:text-base">
                 <p>
                   S.N. Public School, Mirzapur was established in{" "}
                   <strong className="text-slate-900">June 1998</strong> under the
@@ -145,7 +138,7 @@ export default function AboutPage() {
       </section>
 
       {/* Timeline */}
-      <section className="bg-white py-14 sm:py-20">
+      <section className="bg-gradient-to-b from-amber-50/40 to-white py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Journey"
@@ -173,7 +166,7 @@ export default function AboutPage() {
       </section>
 
       {/* Affiliation Info & Mandatory Public Disclosure */}
-      <section id="disclosure" className="scroll-mt-24 py-14 sm:py-20">
+      <section id="disclosure" className="scroll-mt-24 py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="CBSE Compliance"

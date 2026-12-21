@@ -16,12 +16,12 @@ import {
 } from "lucide-react";
 
 const TONE_MAP = {
-  navy: "from-[#071915] via-[#0c231e] to-[#1c4b40]",
-  crimson: "from-[#431407] via-[#7c2d12] to-[#c2410c]",
-  gold: "from-[#3b2906] via-[#713f12] to-[#a16207]",
-  teal: "from-[#042f2e] via-[#115e59] to-[#0f766e]",
-  slate: "from-[#14201c] via-[#1e322c] to-[#2d4a41]",
-  indigo: "from-[#0f2922] via-[#1a4338] to-[#265f50]",
+  navy: "from-[#450a0a] via-[#7f1d1d] to-[#991b1b]",
+  crimson: "from-[#5b1313] via-[#7f1d1d] to-[#b45309]",
+  gold: "from-[#451a03] via-[#78350f] to-[#d97706]",
+  teal: "from-[#1c1917] via-[#44403c] to-[#78716c]",
+  slate: "from-[#292524] via-[#44403c] to-[#57534e]",
+  indigo: "from-[#450a0a] via-[#6b1414] to-[#991b1b]",
 };
 
 export type VisualTone = keyof typeof TONE_MAP;

@@ -62,7 +62,7 @@ function SnpsAiMark({ className = "h-6 w-6" }: { className?: string }) {
         d="M18 9.5L20.4 14.3L25.2 16.6L20.4 18.9L18 23.7L15.6 18.9L10.8 16.6L15.6 14.3L18 9.5Z"
         fill="#FFFFFF"
       />
-      <circle cx="18" cy="16.6" r="2.1" fill="#C2410C" />
+      <circle cx="18" cy="16.6" r="2.1" fill="#D97706" />
     </svg>
   );
 }
@@ -329,7 +329,7 @@ export function FloatingSupport() {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? "Close SNPS AI Help" : "Open SNPS AI Help and Report"}
-          className="relative flex items-center gap-2.5 rounded-full border border-amber-300/50 bg-gradient-to-r from-[#071915] via-[#13342c] to-[#9a3412] p-2 pr-4 text-white shadow-2xl shadow-navy-950/45 transition sm:p-2 sm:pr-5"
+          className="relative flex items-center gap-2.5 rounded-full border border-amber-300/40 bg-gradient-to-r from-[#450a0a] via-[#7f1d1d] to-[#b45309] p-2 pr-4 text-white shadow-2xl shadow-black/30 transition sm:p-2 sm:pr-5"
         >
           <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 ring-1 ring-amber-300/40">
             {open ? (
@@ -364,7 +364,7 @@ export function FloatingSupport() {
             className="fixed right-3 bottom-36 z-50 flex h-[min(545px,calc(100dvh-168px))] w-[calc(100vw-24px)] max-w-[390px] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-slate-950/25 lg:right-6 lg:bottom-24 lg:h-[min(545px,73vh)]"
           >
             {/* header */}
-            <div className="flex items-center justify-between gap-3 bg-gradient-to-r from-[#071915] via-[#13342c] to-[#9a3412] px-4 py-3.5 text-white">
+            <div className="flex items-center justify-between gap-3 bg-gradient-to-r from-[#450a0a] via-[#7f1d1d] to-[#b45309] px-4 py-3.5 text-white">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 ring-1 ring-amber-300/40">
                   <SnpsAiMark className="h-7 w-7" />
@@ -473,7 +473,7 @@ export function FloatingSupport() {
                             href={act.href}
                             target={act.external ? "_blank" : undefined}
                             rel={act.external ? "noopener noreferrer" : undefined}
-                            className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-red-50 px-2.5 py-1 text-[11px] font-semibold text-crimson-700 transition hover:bg-crimson-600 hover:text-white"
+                            className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-crimson-700 transition hover:bg-crimson-600 hover:text-white"
                           >
                             {act.label}
                             <ArrowUpRight className="h-3 w-3" />
@@ -483,7 +483,7 @@ export function FloatingSupport() {
                             key={act.label}
                             href={act.href}
                             onClick={() => setOpen(false)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-red-50 px-2.5 py-1 text-[11px] font-semibold text-crimson-700 transition hover:bg-crimson-600 hover:text-white"
+                            className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-crimson-700 transition hover:bg-crimson-600 hover:text-white"
                           >
                             {act.label}
                             <ArrowUpRight className="h-3 w-3" />
@@ -517,7 +517,7 @@ export function FloatingSupport() {
                         className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition ${
                           p.includes("Report")
                             ? "border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100"
-                            : "border-slate-200 bg-white text-slate-700 hover:border-crimson-300 hover:bg-red-50 hover:text-crimson-700"
+                            : "border-slate-200 bg-white text-slate-700 hover:border-crimson-300 hover:bg-amber-50 hover:text-crimson-700"
                         }`}
                       >
                         {p}

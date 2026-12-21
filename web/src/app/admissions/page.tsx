@@ -152,7 +152,7 @@ export default function AdmissionsPage() {
       </PageHeroBanner>
 
       {/* Step-by-step Admission Timeline */}
-      <section className="py-14 sm:py-16">
+      <section className="py-6 sm:py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="How It Works"

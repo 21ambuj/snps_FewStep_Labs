@@ -41,7 +41,7 @@ export function BrandLogo({
         </div>
       ) : (
         <div
-          className={`relative flex shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0c231e] via-[#13342c] to-[#9a3412] shadow-md ring-1 ${frameSize} ${
+          className={`relative flex shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#450a0a] via-[#7f1d1d] to-[#b45309] shadow-md ring-1 ${frameSize} ${
             isLight ? "ring-amber-300/40" : "ring-navy-900/15"
           }`}
         >

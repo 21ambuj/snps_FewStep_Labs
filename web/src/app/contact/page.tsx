@@ -75,7 +75,7 @@ export default function ContactPage() {
         badge="Mon – Sat: 8:00 AM – 2:30 PM"
       />
 
-      <section className="py-14 sm:py-20">
+      <section className="py-6 sm:py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Campus Cards */}
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">

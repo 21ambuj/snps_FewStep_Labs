@@ -35,7 +35,7 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 type AdminTab = "leads" | "notices" | "gallery" | "faculty";
 
 const STATUS_BADGE: Record<LeadStatus, string> = {
-  New: "bg-blue-50 text-blue-700 ring-blue-200",
+  New: "bg-amber-50 text-[#7f1d1d] ring-amber-200",
   Contacted: "bg-amber-50 text-amber-800 ring-amber-200",
   Admitted: "bg-emerald-50 text-emerald-700 ring-emerald-200",
   Closed: "bg-slate-100 text-slate-600 ring-slate-200",
@@ -391,7 +391,7 @@ export default function AdminDashboardPage() {
               <button
                 type="button"
                 onClick={() => setUnlocked(false)}
-                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm text-red-300 transition hover:bg-red-500/15"
+                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm text-red-300 transition hover:bg-amber-500/15"
               >
                 <LogOut className="h-4 w-4" />
                 Lock Preview
@@ -424,7 +424,7 @@ export default function AdminDashboardPage() {
           {/* KPI Strip */}
           <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
             {[
-              { label: "Total Enquiries", value: leads.length, tone: "text-blue-700" },
+              { label: "Total Enquiries", value: leads.length, tone: "text-[#7f1d1d]" },
               { label: "New Leads", value: leads.filter((l) => l.status === "New").length, tone: "text-crimson-600" },
               { label: "Active Notices", value: notices.filter((n) => n.isPublished).length, tone: "text-emerald-700" },
               { label: "Active Faculty", value: faculty.filter((f) => f.isActive).length, tone: "text-navy-900" },
@@ -530,7 +530,7 @@ export default function AdminDashboardPage() {
                               notify("Lead removed.");
                             }}
                             aria-label={`Delete ${lead.studentName}`}
-                            className="rounded-lg p-2 text-slate-400 transition hover:bg-red-50 hover:text-red-600"
+                            className="rounded-lg p-2 text-slate-400 transition hover:bg-amber-50 hover:text-red-600"
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>
@@ -637,7 +637,7 @@ export default function AdminDashboardPage() {
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
-                        <span className="rounded-full bg-red-50 px-2 py-0.5 text-red-700">
+                        <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[#7f1d1d]">
                           {n.category}
                         </span>
                         <span className="text-slate-500">{n.date}</span>
@@ -659,7 +659,7 @@ export default function AdminDashboardPage() {
                         title="Toggle urgent popup"
                         className={`rounded-lg p-2 ${
                           n.isUrgent
-                            ? "bg-red-100 text-crimson-700"
+                            ? "bg-amber-100 text-crimson-700"
                             : "text-slate-400 hover:bg-slate-100"
                         }`}
                       >
@@ -698,7 +698,7 @@ export default function AdminDashboardPage() {
                           notify("Notice deleted.");
                         }}
                         title="Delete notice"
-                        className="rounded-lg p-2 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                        className="rounded-lg p-2 text-slate-400 hover:bg-amber-50 hover:text-red-600"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -805,7 +805,7 @@ export default function AdminDashboardPage() {
                         deleteGalleryItem(item.id);
                         notify("Removed from gallery.");
                       }}
-                      className="rounded-lg p-2 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                      className="rounded-lg p-2 text-slate-400 hover:bg-amber-50 hover:text-red-600"
                       aria-label={`Delete ${item.title}`}
                     >
                       <Trash2 className="h-4 w-4" />
@@ -928,7 +928,7 @@ export default function AdminDashboardPage() {
                           notify("Faculty profile deleted.");
                         }}
                         title="Delete profile"
-                        className="rounded-lg p-2 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                        className="rounded-lg p-2 text-slate-400 hover:bg-amber-50 hover:text-red-600"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>

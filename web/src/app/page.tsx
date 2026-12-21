@@ -45,28 +45,38 @@ export default function HomePage() {
 
   return (
     <div className="overflow-x-clip">
-      <HeroCarousel />
-      <NoticeTicker />
+      <div className="relative">
+        <div className="absolute inset-x-0 top-3 z-20">
+          <NoticeTicker overlay />
+        </div>
+        <HeroCarousel />
+      </div>
 
       <section id="stats" className="relative z-10 mx-auto max-w-7xl scroll-mt-24 px-4 py-10 sm:px-6 lg:px-8">
         <FadeUp>
           <div className="grid grid-cols-2 gap-4 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-lg shadow-slate-900/5 sm:p-8 lg:grid-cols-4 lg:gap-8">
-            {STATS.map((stat, idx) => (
-              <div
-                key={stat.label}
-                className={`relative flex flex-col ${
-                  idx > 0 ? "lg:border-l lg:border-slate-100 lg:pl-8" : ""
-                }`}
-              >
-                <div className="font-display text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">
-                  <AnimatedCounter value={stat.value} suffix={stat.suffix} />
+            {STATS.map((stat, idx) => {
+              const accents = [
+                "text-[#1e293b] border-t-[#d97706]",
+                "text-[#1e293b] border-t-[#1e293b]",
+                "text-[#b45309] border-t-[#d97706]",
+                "text-[#1e293b] border-t-[#1e293b]",
+              ];
+              return (
+                <div
+                  key={stat.label}
+                  className={`relative flex flex-col border-t-4 pt-4 ${accents[idx % accents.length]}`}
+                >
+                  <div className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+                    <AnimatedCounter value={stat.value} suffix={stat.suffix} />
+                  </div>
+                  <div className="mt-1 text-sm font-semibold text-[#1c1917]">
+                    {stat.label}
+                  </div>
+                  <div className="mt-0.5 text-xs text-stone-500">{stat.detail}</div>
                 </div>
-                <div className="mt-1 text-sm font-semibold text-crimson-600">
-                  {stat.label}
-                </div>
-                <div className="mt-0.5 text-xs text-slate-500">{stat.detail}</div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </FadeUp>
       </section>
@@ -100,7 +110,7 @@ export default function HomePage() {
             {/* Message + Vision/Mission */}
             <FadeUp delay={0.1} className="flex flex-col justify-between gap-6 lg:col-span-7">
               <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-                <div className="inline-flex items-center gap-2 rounded-full bg-red-50 px-3 py-1 text-xs font-semibold tracking-wider text-red-700 uppercase">
+                <div className="inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold tracking-wider text-[#1e293b] uppercase">
                   <Quote className="h-3.5 w-3.5" />
                   {MESSAGES.director.role}
                 </div>
@@ -130,7 +140,7 @@ export default function HomePage() {
                     {MESSAGES.vision}
                   </p>
                 </div>
-                <div className="rounded-2xl border border-red-200/80 bg-red-50/70 p-6 text-slate-900">
+                <div className="rounded-2xl border border-amber-200/80 bg-amber-50/70 p-6 text-slate-900">
                   <p className="text-xs font-semibold tracking-wider text-crimson-700 uppercase">
                     Our Mission
                   </p>
@@ -144,7 +154,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative bg-white py-16 sm:py-20">
+      <section className="relative bg-gradient-to-b from-amber-50/45 via-white to-[#fafaf9] py-16 sm:py-20">
         <div className="pointer-events-none absolute inset-0 bg-paper-texture" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
@@ -163,33 +173,45 @@ export default function HomePage() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {CORE_FACILITIES.slice(0, 6).map((facility, idx) => (
-              <FadeUp key={facility.id} delay={idx * 0.05}>
-                <Link
-                  href={`/campus#${facility.id}`}
-                  className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-crimson-200 hover:shadow-lg"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-amber-300 transition group-hover:bg-crimson-600 group-hover:text-white">
-                      <VisualIcon name={facility.iconName} className="h-6 w-6" />
+            {CORE_FACILITIES.slice(0, 6).map((facility, idx) => {
+              const iconThemes = [
+                "bg-[#1e293b] text-white",
+                "bg-[#d97706] text-white",
+                "bg-[#1e293b] text-amber-200",
+                "bg-[#334155] text-white",
+                "bg-[#b45309] text-white",
+                "bg-[#1e293b] text-white",
+              ];
+              return (
+                <FadeUp key={facility.id} delay={idx * 0.05}>
+                  <Link
+                    href={`/campus#${facility.id}`}
+                    className="group flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-amber-400 hover:shadow-lg"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div
+                        className={`flex h-12 w-12 items-center justify-center rounded-xl shadow-sm transition group-hover:scale-105 ${iconThemes[idx % iconThemes.length]}`}
+                      >
+                        <VisualIcon name={facility.iconName} className="h-6 w-6" />
+                      </div>
+                      <span className="rounded-full bg-stone-100 px-2.5 py-1 text-[11px] font-semibold text-stone-600">
+                        {facility.category}
+                      </span>
                     </div>
-                    <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600">
-                      {facility.category}
-                    </span>
-                  </div>
-                  <h3 className="mt-5 font-display text-lg font-bold text-slate-900 transition group-hover:text-crimson-600">
-                    {facility.title}
-                  </h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
-                    {facility.summary}
-                  </p>
-                  <div className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-crimson-600">
-                    Learn more
-                    <ChevronRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
-                  </div>
-                </Link>
-              </FadeUp>
-            ))}
+                    <h3 className="mt-5 font-display text-lg font-bold text-[#1c1917] transition group-hover:text-[#1e293b]">
+                      {facility.title}
+                    </h3>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-stone-600">
+                      {facility.summary}
+                    </p>
+                    <div className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#b45309]">
+                      Learn more
+                      <ChevronRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+                    </div>
+                  </Link>
+                </FadeUp>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -225,7 +247,7 @@ export default function HomePage() {
                       className="group block rounded-2xl border border-slate-100 bg-slate-50/70 p-4 transition hover:border-crimson-200 hover:bg-white hover:shadow-sm"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-[10px] font-semibold text-red-700">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-[#1e293b]">
                           {notice.isPinned && <Pin className="h-2.5 w-2.5" />}
                           {notice.category}
                         </span>
@@ -383,7 +405,7 @@ export default function HomePage() {
 
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="overflow-hidden rounded-3xl bg-gradient-to-br from-crimson-700 via-crimson-600 to-navy-900 p-8 text-white shadow-xl sm:p-12">
+          <div className="overflow-hidden rounded-3xl bg-gradient-to-br from-[#0f172a] via-[#1e293b] to-[#334155] p-8 text-white shadow-xl sm:p-12">
             <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
               <div className="lg:col-span-7">
                 <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-amber-200 ring-1 ring-white/20">
@@ -393,7 +415,7 @@ export default function HomePage() {
                 <h2 className="mt-4 font-display text-3xl font-bold tracking-tight sm:text-4xl">
                   Ready to Give Your Child a Disciplined, Future-Ready Start?
                 </h2>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-red-50 sm:text-base">
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-amber-50 sm:text-base">
                   Submit our quick 2-step online enquiry in under 60 seconds or
                   schedule a campus visit at Musaffarganj or Lohandi, Mirzapur.
                 </p>

@@ -41,40 +41,31 @@ export default function CampusPage() {
   return (
     <div>
       <PageHeroBanner
-        eyebrow="Campus, Facilities & Hostel"
-        title="Safe, Modern Spaces Built for Student Growth"
-        description="Explore academic amenities, digital education, student wellness, residential hostel living, and annual campus highlights across Musaffarganj & Lohandi."
-        badge="2 Campuses • Mirzapur"
+        title="Campus, Facilities & Hostel"
+        description="Smart classes, library, labs, wellness, transport, and residential hostel across Musaffarganj & Lohandi."
       />
 
       {/* Filterable Facilities Grid */}
-      <section className="py-14 sm:py-20">
+      <section className="py-5 sm:py-7">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <SectionHeading
-              eyebrow="Infrastructure"
-              title="School Facilities"
-              description="Verified amenities from snpschool.com alongside marked slots for additional campus details."
-            />
-            <div className="flex flex-wrap gap-1.5">
-              {CATEGORIES.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setCategory(cat)}
-                  className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
-                    category === cat
-                      ? "bg-navy-900 text-white shadow-sm"
-                      : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
+          <div className="flex flex-wrap gap-1.5">
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setCategory(cat)}
+                className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+                  category === cat
+                    ? "bg-navy-900 text-white shadow-sm"
+                    : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
             {visibleFacilities.map((facility, idx) => (
               <FadeUp key={facility.id} delay={idx * 0.04}>
                 <article
@@ -127,7 +118,7 @@ export default function CampusPage() {
       </section>
 
       {/* Dedicated Residential Hostel Section */}
-      <section id="hostel" className="scroll-mt-24 bg-navy-950 py-16 text-white sm:py-20">
+      <section id="hostel" className="scroll-mt-24 bg-gradient-to-br from-[#0f172a] via-[#1e293b] to-[#334155] py-12 text-white sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
             <FadeUp className="lg:col-span-6">
@@ -205,7 +196,7 @@ export default function CampusPage() {
       </section>
 
       {/* Press & Annual Highlights */}
-      <section className="py-14 sm:py-20">
+      <section className="py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Press & Events"
@@ -218,7 +209,7 @@ export default function CampusPage() {
                 className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
               >
                 <div className="flex items-center justify-between text-xs">
-                  <span className="rounded-full bg-red-50 px-2.5 py-0.5 font-semibold text-red-700">
+                  <span className="rounded-full bg-amber-50 px-2.5 py-0.5 font-semibold text-[#1e293b]">
                     {ev.category}
                   </span>
                   <span className="text-slate-500">{ev.date}</span>

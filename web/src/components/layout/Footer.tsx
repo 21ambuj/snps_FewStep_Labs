@@ -49,7 +49,7 @@ export function Footer() {
 
   return (
     <>
-      <footer className="relative bg-navy-950 pb-24 text-slate-300 lg:pb-0">
+      <footer className="relative bg-slate-950 pb-24 text-slate-300 lg:pb-0">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-400/50 to-transparent" />
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
