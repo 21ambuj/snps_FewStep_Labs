@@ -177,13 +177,13 @@ export function NoticeBoardHero({
             </div>
 
             {/* Wooden support legs */}
-            <div className="flex justify-between px-12 sm:px-16">
-              <div className="h-6 w-3.5 bg-[#5c2b10] sm:h-8 sm:w-4" />
-              <div className="h-6 w-3.5 bg-[#5c2b10] sm:h-8 sm:w-4" />
+            <div className="relative z-0 flex justify-between px-12 sm:px-16">
+              <div className="h-10 w-3.5 bg-[#5c2b10] sm:h-8 sm:w-4" />
+              <div className="h-10 w-3.5 bg-[#5c2b10] sm:h-8 sm:w-4" />
             </div>
 
-            {/* Mobile students standing right in front watching the noticeboard */}
-            <div className="pointer-events-none -mt-12 flex items-end justify-between px-2 lg:hidden">
+            {/* Mobile students standing cleanly IN FRONT of the noticeboard (heads fully visible) */}
+            <div className="pointer-events-none relative z-20 -mt-3 flex items-end justify-center gap-12 px-2 lg:hidden">
               <svg viewBox="0 0 130 220" className="h-28 w-[68px]" aria-hidden="true">
                 <ellipse cx="64" cy="210" rx="40" ry="7" fill="rgba(28,25,23,0.18)" />
                 <rect x="46" y="138" width="14" height="64" rx="5" fill="#1e293b" />
@@ -193,25 +193,30 @@ export function NoticeBoardHero({
                 <rect x="24" y="84" width="24" height="46" rx="8" fill="#7f1d1d" stroke="#450a0a" strokeWidth="2" />
                 <path d="M40 82 Q63 76 86 82 L88 140 H38 Z" fill="#fffdf9" stroke="#d6d3d1" strokeWidth="1.5" />
                 <path d="M62 84 H66 L68 118 L64 124 L60 118 Z" fill="#7f1d1d" />
-                <path d="M84 96 L112 88 L120 78" stroke="#f4cfa8" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M84 96 L108 82 L114 68" stroke="#f4cfa8" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
                 <circle cx="64" cy="54" r="24" fill="#f4cfa8" />
                 <path d="M40 52 C40 24 88 22 88 52 C78 40 54 40 40 52 Z" fill="#1c1917" />
                 <circle cx="74" cy="51" r="2.6" fill="#1c1917" />
+                <path d="M69 62 Q75 66 80 61" fill="none" stroke="#7f1d1d" strokeWidth="2" strokeLinecap="round" />
               </svg>
               <svg viewBox="0 0 130 220" className="h-28 w-[68px]" aria-hidden="true">
                 <ellipse cx="66" cy="210" rx="38" ry="7" fill="rgba(28,25,23,0.18)" />
                 <rect x="52" y="148" width="11" height="54" rx="4" fill="#f4cfa8" />
                 <rect x="70" y="148" width="11" height="54" rx="4" fill="#f4cfa8" />
+                <rect x="52" y="182" width="11" height="20" fill="#ffffff" />
+                <rect x="70" y="182" width="11" height="20" fill="#ffffff" />
                 <ellipse cx="55" cy="204" rx="11" ry="5" fill="#1c1917" />
                 <ellipse cx="73" cy="204" rx="11" ry="5" fill="#1c1917" />
                 <path d="M44 120 H88 L96 154 H36 Z" fill="#1e293b" />
                 <path d="M46 82 H86 L88 122 H44 Z" fill="#fffdf9" stroke="#d6d3d1" strokeWidth="1.5" />
                 <path d="M64 84 H68 L70 110 L66 115 L62 110 Z" fill="#7f1d1d" />
                 <rect x="82" y="84" width="22" height="40" rx="7" fill="#d97706" stroke="#92400e" strokeWidth="1.8" />
+                <path d="M48 96 L28 112 L42 122" stroke="#f4cfa8" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
                 <circle cx="90" cy="54" r="13" fill="#1c1917" />
                 <circle cx="65" cy="55" r="22" fill="#f4cfa8" />
                 <path d="M43 52 C44 26 86 24 87 52 C76 42 54 42 43 52 Z" fill="#1c1917" />
                 <circle cx="55" cy="53" r="2.5" fill="#1c1917" />
+                <path d="M51 64 Q56 67 61 63" fill="none" stroke="#7f1d1d" strokeWidth="2" strokeLinecap="round" />
               </svg>
             </div>
           </div>

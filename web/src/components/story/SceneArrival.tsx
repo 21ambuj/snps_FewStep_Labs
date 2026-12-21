@@ -18,31 +18,31 @@ export function SceneArrival() {
       id="scene-arrival"
       data-scene="arrival"
       aria-label="S.N. Public School Arrival Scene"
-      className="relative flex min-h-[calc(100svh-104px)] w-full flex-col justify-between overflow-hidden bg-gradient-to-b from-[#7cb9f8] via-[#cfe7ff] to-[#14532d]"
+      className="relative flex w-full flex-col justify-between overflow-hidden bg-gradient-to-b from-[#7cb9f8] via-[#cfe7ff] to-[#14532d] lg:min-h-[calc(100svh-104px)]"
     >
       {/* Integrated Editorial Title — sits naturally in the open sky (no card box) */}
       <div
         data-story="hero-copy"
-        className="pointer-events-none relative z-20 mx-auto flex max-w-5xl flex-col items-center px-4 pt-20 pb-2 text-center sm:px-6 sm:pt-24 lg:pt-22"
+        className="pointer-events-none relative z-20 mx-auto flex max-w-5xl flex-col items-center px-4 pt-[76px] pb-3 text-center sm:px-6 sm:pt-24 lg:pt-22"
       >
         <p className="text-[10.5px] font-bold tracking-[0.16em] text-[#7f1d1d] uppercase sm:text-xs sm:tracking-[0.2em]">
           CBSE 10+2 • Mirzapur • Est. June 1998
         </p>
-        <h1 className="mt-2 font-display text-[28px] font-bold leading-[1.08] tracking-tight text-[#450a0a] drop-shadow-[0_1px_0_rgba(255,255,255,0.65)] sm:text-5xl lg:text-[60px]">
+        <h1 className="mt-1.5 font-display text-[30px] font-bold leading-[1.08] tracking-tight text-[#450a0a] drop-shadow-[0_1px_0_rgba(255,255,255,0.65)] sm:mt-2 sm:text-5xl lg:text-[60px]">
           S.N. Public School
         </h1>
-        <p className="mt-2 max-w-md text-[13px] font-medium leading-relaxed text-[#450a0a]/85 sm:mt-2.5 sm:max-w-xl sm:text-base lg:text-lg">
+        <p className="mt-1.5 max-w-sm text-[12.5px] font-medium leading-relaxed text-[#450a0a]/85 sm:mt-2.5 sm:max-w-xl sm:text-base lg:text-lg">
           Duty • Devotion • Discipline — welcoming students into a vibrant campus
           of learning, values, and care.
         </p>
       </div>
 
-      {/* Full-bleed Living 2D Storybook Campus SVG — responsive mobile framing */}
-      <div className="pointer-events-none relative z-10 mt-auto w-full sm:-mt-12 lg:-mt-20">
+      {/* Full-bleed Living 2D Storybook Campus SVG — balanced on phones & wide screens */}
+      <div className="pointer-events-none relative z-10 w-full sm:-mt-8 lg:-mt-20">
         <svg
           viewBox="0 0 1440 600"
           preserveAspectRatio="xMidYMax meet"
-          className="block aspect-[12/5] w-full min-h-[240px] max-h-[680px]"
+          className="block h-[220px] w-full sm:h-[400px] lg:aspect-[12/5] lg:h-auto lg:max-h-[680px]"
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
         >
@@ -278,10 +278,10 @@ export function SceneArrival() {
         </svg>
       </div>
 
-      {/* Quiet Scroll Cue */}
+      {/* Quiet Scroll Cue (desktop/tablet so mobile scene stays clean) */}
       <a
         href="#scene-welcome"
-        className="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1.5 text-[11px] font-bold tracking-wide text-[#450a0a] shadow-md transition hover:bg-amber-50"
+        className="absolute bottom-3 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1.5 text-[11px] font-bold tracking-wide text-[#450a0a] shadow-md transition hover:bg-amber-50 sm:flex"
       >
         <span>Scroll the campus</span>
         <ArrowDown className="h-3.5 w-3.5 animate-bounce text-[#d97706]" />
