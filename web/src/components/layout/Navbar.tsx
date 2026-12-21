@@ -5,33 +5,43 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  Bell,
   ChevronRight,
   Lock,
   Mail,
   MapPin,
   Menu,
   Phone,
+  Share2,
   X,
 } from "lucide-react";
 import { SCHOOL } from "@/data/school";
+import { useSiteStore } from "@/lib/store";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
+  { href: "/notices", label: "Notices" },
   { href: "/academics", label: "Academics" },
   { href: "/campus", label: "Campus & Hostel" },
-  { href: "/notices", label: "Notices" },
-  { href: "/gallery", label: "Gallery" },
   { href: "/faculty", label: "Faculty" },
+  { href: "/gallery", label: "Gallery" },
   { href: "/contact", label: "Contact" },
+  { href: "/about", label: "About" },
 ];
 
 export function Navbar() {
   const pathname = usePathname();
+  const { notices } = useSiteStore();
   const [scrolled, setScrolled] = useState(false);
   const [openPath, setOpenPath] = useState<string | null>(null);
+  const [bellOpen, setBellOpen] = useState(false);
   const mobileOpen = openPath === pathname;
+
+  const publishedNotices = notices
+    .filter((n) => n.isPublished)
+    .sort((a, b) => Number(Boolean(b.isUrgent)) - Number(Boolean(a.isUrgent)) || b.date.localeCompare(a.date));
+  const urgentCount = publishedNotices.filter((n) => n.isUrgent).length;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -139,8 +149,103 @@ export function Navbar() {
             })}
           </div>
 
-          {/* Right CTA + Mobile Toggle */}
-          <div className="flex items-center gap-2.5">
+          {/* Right CTA + Bell + Mobile Toggle */}
+          <div className="relative flex items-center gap-2">
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setBellOpen((v) => !v)}
+                aria-expanded={bellOpen}
+                aria-label="Open latest school notifications"
+                className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:border-crimson-200 hover:bg-red-50 hover:text-crimson-600"
+              >
+                <Bell className="h-[18px] w-[18px]" />
+                {publishedNotices.length > 0 && (
+                  <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-crimson-600 px-1 text-[10px] font-bold text-white ring-2 ring-white">
+                    {urgentCount > 0 ? urgentCount : publishedNotices.length}
+                  </span>
+                )}
+              </button>
+
+              <AnimatePresence>
+                {bellOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8, scale: 0.97 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 6, scale: 0.97 }}
+                    transition={{ duration: 0.16 }}
+                    className="absolute right-0 mt-2 w-[310px] max-w-[calc(100vw-24px)] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/15"
+                  >
+                    <div className="flex items-center justify-between bg-navy-900 px-4 py-3 text-white">
+                      <span className="font-display text-sm font-bold">
+                        Latest Alerts &amp; Notices
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setBellOpen(false)}
+                        aria-label="Close notifications"
+                        className="rounded p-1 text-slate-300 hover:bg-white/10 hover:text-white"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                    <div className="max-h-72 divide-y divide-slate-100 overflow-y-auto">
+                      {publishedNotices.slice(0, 4).map((n) => (
+                        <div key={n.id} className="p-3.5 hover:bg-slate-50">
+                          <div className="flex items-center justify-between gap-2 text-[10px] font-semibold">
+                            <span
+                              className={`rounded-full px-2 py-0.5 ${
+                                n.isUrgent
+                                  ? "bg-red-100 text-crimson-700"
+                                  : "bg-slate-100 text-slate-600"
+                              }`}
+                            >
+                              {n.isUrgent ? "URGENT" : n.category}
+                            </span>
+                            <span className="text-slate-400">{n.date}</span>
+                          </div>
+                          <Link
+                            href="/notices"
+                            onClick={() => setBellOpen(false)}
+                            className="mt-1.5 block text-xs font-semibold leading-snug text-slate-900 hover:text-crimson-600"
+                          >
+                            {n.title}
+                          </Link>
+                          <div className="mt-1.5 flex items-center justify-between">
+                            <a
+                              href={`https://wa.me/?text=${encodeURIComponent(
+                                `${SCHOOL.name}: ${n.title} — ${SCHOOL.siteUrl}/notices`
+                              )}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 hover:underline"
+                            >
+                              <Share2 className="h-3 w-3" />
+                              Share
+                            </a>
+                            <Link
+                              href="/notices"
+                              onClick={() => setBellOpen(false)}
+                              className="text-[10px] font-semibold text-navy-900 hover:text-crimson-600"
+                            >
+                              Read →
+                            </Link>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <Link
+                      href="/notices"
+                      onClick={() => setBellOpen(false)}
+                      className="block border-t border-slate-100 bg-slate-50 py-2.5 text-center text-xs font-bold text-crimson-600 hover:bg-red-50"
+                    >
+                      View All Notices →
+                    </Link>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
             <Link
               href="/admissions"
               className="hidden items-center gap-1.5 rounded-xl bg-crimson-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-red-900/15 transition hover:bg-crimson-700 sm:inline-flex"

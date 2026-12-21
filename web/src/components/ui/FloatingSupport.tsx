@@ -62,7 +62,7 @@ function SnpsAiMark({ className = "h-6 w-6" }: { className?: string }) {
         d="M18 9.5L20.4 14.3L25.2 16.6L20.4 18.9L18 23.7L15.6 18.9L10.8 16.6L15.6 14.3L18 9.5Z"
         fill="#FFFFFF"
       />
-      <circle cx="18" cy="16.6" r="2.1" fill="#B91C1C" />
+      <circle cx="18" cy="16.6" r="2.1" fill="#C2410C" />
     </svg>
   );
 }
@@ -329,16 +329,13 @@ export function FloatingSupport() {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? "Close SNPS AI Help" : "Open SNPS AI Help and Report"}
-          className="relative flex items-center gap-2.5 rounded-full border border-amber-300/50 bg-gradient-to-r from-[#0a182d] via-[#132946] to-[#8a1c1c] p-2 pr-4 text-white shadow-2xl shadow-navy-950/45 transition sm:p-2 sm:pr-5"
+          className="relative flex items-center gap-2.5 rounded-full border border-amber-300/50 bg-gradient-to-r from-[#071915] via-[#13342c] to-[#9a3412] p-2 pr-4 text-white shadow-2xl shadow-navy-950/45 transition sm:p-2 sm:pr-5"
         >
           <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 ring-1 ring-amber-300/40">
             {open ? (
               <X className="h-5 w-5 text-white" />
             ) : (
-              <>
-                <SnpsAiMark className="h-7 w-7" />
-                <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-navy-950" />
-              </>
+              <SnpsAiMark className="h-7 w-7" />
             )}
           </span>
           <span className="flex flex-col text-left leading-tight">
@@ -367,7 +364,7 @@ export function FloatingSupport() {
             className="fixed right-3 bottom-36 z-50 flex h-[min(545px,calc(100dvh-168px))] w-[calc(100vw-24px)] max-w-[390px] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-slate-950/25 lg:right-6 lg:bottom-24 lg:h-[min(545px,73vh)]"
           >
             {/* header */}
-            <div className="flex items-center justify-between gap-3 bg-gradient-to-r from-[#0a182d] via-[#132946] to-[#8a1c1c] px-4 py-3.5 text-white">
+            <div className="flex items-center justify-between gap-3 bg-gradient-to-r from-[#071915] via-[#13342c] to-[#9a3412] px-4 py-3.5 text-white">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 ring-1 ring-amber-300/40">
                   <SnpsAiMark className="h-7 w-7" />

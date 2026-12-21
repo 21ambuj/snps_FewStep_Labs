@@ -9,6 +9,8 @@ export interface NoticeItem {
   content: string;
   isPinned: boolean;
   isPublished: boolean;
+  isUrgent?: boolean;
+  expiresAt?: string; // Optional YYYY-MM-DD auto-expiry for urgent banner/popup
   pdfLabel?: string;
   pdfUrl?: string; // Optional real PDF path later (e.g., /docs/notice.pdf)
 }

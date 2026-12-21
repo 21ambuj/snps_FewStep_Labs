@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
+  AlertTriangle,
   Archive,
   ArrowLeft,
   Bell,
@@ -136,6 +137,8 @@ export default function AdminDashboardPage() {
   const [nSummary, setNSummary] = useState("");
   const [nPdfName, setNPdfName] = useState("");
   const [nPinned, setNPinned] = useState(false);
+  const [nUrgent, setNUrgent] = useState(false);
+  const [nExpires, setNExpires] = useState("");
 
   const handleCreateNotice = (e: React.FormEvent) => {
     e.preventDefault();
@@ -148,12 +151,16 @@ export default function AdminDashboardPage() {
       content: nSummary.trim(),
       isPinned: nPinned,
       isPublished: true,
+      isUrgent: nUrgent,
+      expiresAt: nExpires || undefined,
       pdfLabel: nPdfName || undefined,
     });
     setNTitle("");
     setNSummary("");
     setNPdfName("");
     setNPinned(false);
+    setNUrgent(false);
+    setNExpires("");
     notify("Notice published live on /notices & Home ticker.");
   };
 
@@ -576,6 +583,25 @@ export default function AdminDashboardPage() {
                     Pin to top
                   </label>
                 </div>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900">
+                    <input
+                      type="checkbox"
+                      checked={nUrgent}
+                      onChange={(e) => setNUrgent(e.target.checked)}
+                      className="accent-crimson-600"
+                    />
+                    Show as Urgent Popup
+                  </label>
+                  <input
+                    type="date"
+                    value={nExpires}
+                    onChange={(e) => setNExpires(e.target.value)}
+                    aria-label="Auto-expiry date (optional)"
+                    title="Auto-expiry date (optional)"
+                    className="rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-700 outline-none focus:border-crimson-600"
+                  />
+                </div>
                 <textarea
                   required
                   rows={3}
@@ -627,6 +653,18 @@ export default function AdminDashboardPage() {
                       <p className="mt-1 text-xs text-slate-500">{n.summary}</p>
                     </div>
                     <div className="flex shrink-0 items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => updateNotice(n.id, { isUrgent: !n.isUrgent })}
+                        title="Toggle urgent popup"
+                        className={`rounded-lg p-2 ${
+                          n.isUrgent
+                            ? "bg-red-100 text-crimson-700"
+                            : "text-slate-400 hover:bg-slate-100"
+                        }`}
+                      >
+                        <AlertTriangle className="h-4 w-4" />
+                      </button>
                       <button
                         type="button"
                         onClick={() => updateNotice(n.id, { isPinned: !n.isPinned })}

@@ -6,6 +6,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileQuickPill } from "@/components/layout/MobileQuickPill";
 import { FloatingSupport } from "@/components/ui/FloatingSupport";
+import { UrgentAlertModal } from "@/components/ui/UrgentAlertModal";
 import { SCHOOL } from "@/data/school";
 
 const outfit = Outfit({
@@ -62,6 +63,7 @@ export default function RootLayout({
           <Footer />
           <MobileQuickPill />
           <FloatingSupport />
+          <UrgentAlertModal />
         </SiteProvider>
       </body>
     </html>

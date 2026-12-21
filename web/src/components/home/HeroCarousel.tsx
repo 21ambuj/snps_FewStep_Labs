@@ -25,9 +25,9 @@ import { CampusVisual } from "@/components/ui/CampusVisual";
 const SLIDE_DURATION_MS = 6500;
 
 const BG_THEMES = {
-  navy: "from-[#060f1d] via-[#0c1f3a] to-[#172f52]",
-  crimson: "from-[#18070d] via-[#340c16] to-[#0c1d36]",
-  gold: "from-[#081221] via-[#1c202c] to-[#3c2408]",
+  navy: "from-[#061612] via-[#0c231e] to-[#174036]",
+  crimson: "from-[#170f0b] via-[#2c1911] to-[#0c231e]",
+  gold: "from-[#071915] via-[#1c261f] to-[#3c2d10]",
 };
 
 const TAB_LABELS = ["01 Campus", "02 Learning", "03 Hostel"];

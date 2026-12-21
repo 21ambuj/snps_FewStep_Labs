@@ -58,6 +58,21 @@ export const SCHOOL = {
   siteUrl: "https://snpschool.com",
 } as const;
 
+// Edit your developer details here — shown in the Footer "Developer" modal.
+export const DEVELOPER = {
+  company: "FewStep Labs",
+  byline: "FewStep Labs by Ambuj Maurya",
+  name: "Ambuj Maurya",
+  role: "Full-Stack Web & Modern App Development",
+  website: "https://fewsteplabs.in",
+  websiteLabel: "fewsteplabs.in",
+  email: "ambuj20maurya@gmail.com",
+  linkedin: "https://www.linkedin.com/in/21ambuj",
+  linkedinLabel: "linkedin.com/in/21ambuj",
+  tagline:
+    "Builds all types of modern websites, full-stack web apps, admin dashboards, and digital platforms designed for speed, security, and mobile users.",
+} as const;
+
 export const HERO_SLIDES = [
   {
     id: "heritage",
@@ -537,6 +552,21 @@ export const PRESS_EVENTS = [
 ];
 
 export const INITIAL_NOTICES: NoticeItem[] = [
+  {
+    id: "n-urgent-1",
+    title: "Revised Winter Morning Timing — Nursery to Class VIII",
+    category: "Holidays",
+    date: "2026-12-21",
+    summary:
+      "Due to morning fog and cold wave conditions, classes for Nursery to VIII will start at 9:30 AM until further notice.",
+    content:
+      "In the interest of student safety during cold wave mornings, school timings for Classes Nursery to VIII are temporarily revised to 9:30 AM – 2:30 PM. Classes IX to XII will follow their regular exam preparation schedule. Parents are requested to ensure students wear full winter uniform including blazer/sweater and cap.",
+    isPinned: true,
+    isPublished: true,
+    isUrgent: true,
+    expiresAt: "2027-01-31",
+    pdfLabel: "Winter_Timing_Order.pdf (Placeholder)",
+  },
   {
     id: "n-1",
     title: "Admissions Open for Academic Session 2026–27 (All Classes)",

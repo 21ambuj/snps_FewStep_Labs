@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>S.N. Public School — Website Features Document | FewStep Labs by Ambuj Maurya</title>
+<style>
+  @page {
+    size: A4;
+    margin: 14mm 16mm 14mm 16mm;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    color: #14201c;
+    background: #ffffff;
+    font-size: 9.7pt;
+    line-height: 1.46;
+  }
+  .page {
+    width: 100%;
+    page-break-after: always;
+  }
+  .page:last-child {
+    page-break-after: auto;
+  }
+
+  /* Header */
+  .brand-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 11px;
+    border-bottom: 2.5px solid #0c231e;
+    margin-bottom: 16px;
+  }
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .brand-logo {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+  }
+  .brand-name {
+    font-size: 13.5pt;
+    font-weight: 800;
+    color: #0c231e;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .brand-byline {
+    font-size: 8.2pt;
+    color: #c2410c;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .brand-sub {
+    font-size: 7.4pt;
+    color: #64748b;
+    margin-top: 1px;
+  }
+  .doc-meta {
+    text-align: right;
+    font-size: 7.9pt;
+    color: #475569;
+    line-height: 1.5;
+  }
+  .doc-meta strong {
+    color: #0c231e;
+  }
+
+  /* Title Block */
+  .title-block {
+    background: #0c231e;
+    color: #ffffff;
+    padding: 15px 20px;
+    border-radius: 10px;
+    border-left: 5px solid #c2410c;
+    margin-bottom: 15px;
+  }
+  .title-eyebrow {
+    font-size: 7.4pt;
+    font-weight: 700;
+    color: #e5b84b;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .title-block h1 {
+    font-size: 16.5pt;
+    font-weight: 800;
+    margin-top: 4px;
+    letter-spacing: -0.01em;
+  }
+  .title-block p {
+    font-size: 9pt;
+    color: #cbd5e1;
+    margin-top: 4px;
+  }
+
+  /* Sections */
+  h2 {
+    font-size: 10.9pt;
+    font-weight: 800;
+    color: #0c231e;
+    border-bottom: 1.5px solid #e4e0d6;
+    padding-bottom: 4px;
+    margin: 13px 0 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  h2 .dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #c2410c;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+  }
+  th {
+    background: #f4f1ea;
+    color: #0c231e;
+    font-size: 8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-align: left;
+    padding: 6.5px 10px;
+    border: 1px solid #d6d0c4;
+  }
+  td {
+    padding: 6px 10px;
+    border: 1px solid #e4e0d6;
+    font-size: 8.7pt;
+    vertical-align: top;
+    color: #1e293b;
+  }
+  tr:nth-child(even) td {
+    background: #faf9f6;
+  }
+  td strong {
+    color: #0c231e;
+  }
+
+  /* Cards Grid */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-top: 5px;
+  }
+  .card {
+    border: 1px solid #d6d0c4;
+    border-radius: 8px;
+    padding: 9px 12px;
+    background: #faf9f6;
+  }
+  .card-title {
+    font-size: 9.2pt;
+    font-weight: 800;
+    color: #0c231e;
+    margin-bottom: 3px;
+  }
+  .card p {
+    font-size: 8.4pt;
+    color: #334155;
+    line-height: 1.4;
+  }
+
+  /* Bullet List */
+  ul.clean {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 14px;
+    margin-top: 6px;
+  }
+  ul.clean li {
+    font-size: 8.7pt;
+    color: #1e293b;
+    padding-left: 14px;
+    position: relative;
+  }
+  ul.clean li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #c2410c;
+  }
+
+  /* Developer Contact Strip */
+  .dev-box {
+    margin-top: 12px;
+    padding: 11px 14px;
+    background: #0c231e;
+    color: #f8fafc;
+    border-radius: 9px;
+    border-left: 4px solid #e5b84b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .dev-box strong {
+    color: #e5b84b;
+    font-size: 9.4pt;
+  }
+  .dev-box p {
+    font-size: 8pt;
+    color: #cbd5e1;
+    margin-top: 2px;
+  }
+  .dev-links {
+    text-align: right;
+    font-size: 7.9pt;
+    color: #f8fafc;
+    line-height: 1.55;
+    white-space: nowrap;
+  }
+  .dev-links a {
+    color: #e5b84b;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  /* Note Box */
+  .note-box {
+    margin-top: 11px;
+    padding: 9px 13px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid #ca8a04;
+    border-radius: 7px;
+    font-size: 8.4pt;
+    color: #713f12;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 14px;
+    padding-top: 8px;
+    border-top: 1px solid #d6d0c4;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.7pt;
+    color: #64748b;
+  }
+</style>
+</head>
+<body>
+
+  <!-- PAGE 1 -->
+  <div class="page">
+    <div class="brand-bar">
+      <div class="brand-left">
+        <img class="brand-logo" src="file:///d:/FewStep_ALL/School%20Management/fewstep-app-icon.png" alt="FewStep Labs logo" style="border-radius: 10px; object-fit: cover;" />
+        <div>
+          <div class="brand-name">FewStep Labs</div>
+          <div class="brand-byline">by Ambuj Maurya</div>
+          <div class="brand-sub">Modern Websites &amp; Full-Stack Apps • fewsteplabs.in</div>
+        </div>
+      </div>
+      <div class="doc-meta">
+        <div><strong>Document:</strong> Official Feature Overview</div>
+        <div><strong>Client:</strong> S.N. Public School, Mirzapur</div>
+        <div><strong>Reference:</strong> snpschool.com</div>
+      </div>
+    </div>
+
+    <div class="title-block">
+      <div class="title-eyebrow">Official Discussion Document</div>
+      <h1>Modern School Website — Features &amp; Scope</h1>
+      <p>A simple, clear overview of the website features, notifications system, user roles, staff dashboard, and future growth options.</p>
+    </div>
+
+    <h2><span class="dot"></span> 1. Public Website Features</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 27%;">Page / Section</th>
+          <th>What Parents &amp; Visitors Can See and Do</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Home Page</strong></td>
+          <td>Modern welcome banner, campus switcher (Musaffarganj &amp; Lohandi), live scrolling notice strip, school highlights, Director's message, key facilities, parent feedback, and quick admission buttons.</td>
+        </tr>
+        <tr>
+          <td><strong>Live Notices &amp; Alerts</strong></td>
+          <td>Top notification bell with latest alert dropdown, featured latest/urgent notice spotlight, category filters (Circulars, Exams, Holidays, Events), instant search, PDF circulars, and <strong>1-tap WhatsApp share</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>Academics &amp; Exams</strong></td>
+          <td>Clear view of classes from Pre-Primary to Senior Secondary (10+2), subject tracks, examination pattern, annual academic calendar, and syllabus/prospectus download slots.</td>
+        </tr>
+        <tr>
+          <td><strong>Campus, Facilities &amp; Hostel</strong></td>
+          <td>Showcases Smart Classes, Library, Computer Education, Medical Care, Skill Development, Science Labs, Safety/Transport, and a dedicated <strong>Residential Hostel</strong> section with daily routine.</td>
+        </tr>
+        <tr>
+          <td><strong>Faculty Directory</strong></td>
+          <td>Department-wise teacher and leadership profiles with search and click-to-view full details.</td>
+        </tr>
+        <tr>
+          <td><strong>Photo Gallery</strong></td>
+          <td>Organized photo albums (Annual Day, Sports, Labs, Campus, Hostel) with a full-screen photo viewer.</td>
+        </tr>
+        <tr>
+          <td><strong>Online Admissions</strong></td>
+          <td>Step-by-step admission guide, interactive document checklist parents can tick off, fee table overview, and a simple <strong>2-step online admission enquiry form</strong> with reference ID.</td>
+        </tr>
+        <tr>
+          <td><strong>Contact &amp; Maps</strong></td>
+          <td>Full details for both campuses (Musaffarganj &amp; Lohandi), office timings, embedded Google Maps, one-click Call/WhatsApp buttons, and a quick message form.</td>
+        </tr>
+        <tr>
+          <td><strong>About Us &amp; CBSE Info</strong></td>
+          <td>School history since June 1998, Vision &amp; Mission, milestones, and a dedicated <strong>Mandatory Public Disclosure</strong> section for official CBSE certificates.</td>
+        </tr>
+        <tr>
+          <td><strong>Careers (Apply for Job)</strong></td>
+          <td>Lists open teaching and staff positions with an online job application form and resume upload option.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2><span class="dot"></span> 2. Smart Alerts, Help &amp; Mobile Experience</h2>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Urgent Notice Popup &amp; Expiry</div>
+        <p>Important holiday, rain/cold-wave, or exam alerts appear automatically once per visit and expire automatically after their chosen date.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Floating School Help Assistant</div>
+        <p>Answers common parent questions instantly (admissions, hostel, campuses, notices, timings) and creates a downloadable <strong>Quick School Report</strong>.</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>FewStep Labs by Ambuj Maurya — fewsteplabs.in</span>
+      <span>Page 1 of 2</span>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page">
+    <div class="brand-bar">
+      <div class="brand-left">
+        <img class="brand-logo" src="file:///d:/FewStep_ALL/School%20Management/fewstep-app-icon.png" alt="FewStep Labs logo" style="border-radius: 10px; object-fit: cover;" />
+        <div>
+          <div class="brand-name">FewStep Labs</div>
+          <div class="brand-byline">by Ambuj Maurya</div>
+          <div class="brand-sub">Modern Websites &amp; Full-Stack Apps • fewsteplabs.in</div>
+        </div>
+      </div>
+      <div class="doc-meta">
+        <div><strong>Client:</strong> S.N. Public School, Mirzapur</div>
+        <div><strong>Section:</strong> Admin, Users &amp; Future Scope</div>
+      </div>
+    </div>
+
+    <h2><span class="dot"></span> 3. Staff Admin Panel (Easy Office Dashboard)</h2>
+    <p style="font-size: 8.8pt; color: #334155; margin-bottom: 8px;">
+      A secure, password-protected dashboard so authorized school staff can update notices, photos, teachers, and admission enquiries themselves—without calling a developer.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 28%;">Admin Tool</th>
+          <th>Functionality</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Admission Leads Viewer</strong></td>
+          <td>View all online enquiries, search by name or phone, update status (<em>New, Contacted, Admitted, Closed</em>), and export leads to Excel/CSV.</td>
+        </tr>
+        <tr>
+          <td><strong>Notice &amp; Alert Manager</strong></td>
+          <td>Publish, edit, pin, hide, or delete notices; attach PDFs; toggle <strong>Urgent Popup</strong> alerts; and set automatic expiry dates.</td>
+        </tr>
+        <tr>
+          <td><strong>Gallery Manager</strong></td>
+          <td>Organize photo albums, upload new event pictures with captions, and remove old images anytime.</td>
+        </tr>
+        <tr>
+          <td><strong>Faculty Manager</strong></td>
+          <td>Add new teacher profiles, update designations or subjects, and archive staff members who leave.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2><span class="dot"></span> 4. Who Will Use This Website (User Roles)</h2>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Prospective Parents &amp; Families</div>
+        <p>Explore the school, compare campuses and hostel life, review required documents, and submit admission enquiries from their phone.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Current Students &amp; Parents</div>
+        <p>Check latest notices, holidays, exam schedules, event photos, and share urgent alerts on WhatsApp in one tap.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">School Staff &amp; Management</div>
+        <p>Use the Staff Admin Panel to post urgent alerts, manage gallery albums, update teacher profiles, and track admission leads.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Job Applicants (Teachers &amp; Staff)</div>
+        <p>Browse open school roles and submit their qualifications, experience, and resume online.</p>
+      </div>
+    </div>
+
+    <h2><span class="dot"></span> 5. Future Scope (Optional Phase 2 Upgrades)</h2>
+    <p style="font-size: 8.8pt; color: #334155; margin-bottom: 6px;">
+      The platform is structured so advanced features can be added smoothly later without rebuilding:
+    </p>
+    <ul class="clean">
+      <li><strong>Phone Lock-Screen Push Alerts</strong> for urgent notices without an app store download.</li>
+      <li><strong>Hindi &amp; English Language Switch</strong> for wider local parent reach.</li>
+      <li><strong>Automated WhatsApp &amp; Email Alerts</strong> for enquiries and urgent announcements.</li>
+      <li><strong>Live AI Admission Counselor</strong> answering parent queries 24/7.</li>
+      <li><strong>Online Fee Payment &amp; Digital Receipts</strong> for convenient parent payments.</li>
+      <li><strong>Student &amp; Parent Portal</strong> for attendance, homework, timetable, and results.</li>
+      <li><strong>Teacher Portal</strong> for daily attendance and homework uploads.</li>
+      <li><strong>Board Toppers &amp; Alumni Showcase</strong> highlighting annual achievements.</li>
+    </ul>
+
+    <div class="note-box">
+      <strong>Note for Discussion:</strong> Official school logo, campus photos, fee schedule, faculty details, exact pin codes, and CBSE PDF certificates will be added once shared by the school management.
+    </div>
+
+    <div class="dev-box">
+      <div>
+        <strong>FewStep Labs by Ambuj Maurya</strong>
+        <p>Builds all types of modern websites, full-stack web apps, admin dashboards &amp; digital platforms.</p>
+      </div>
+      <div class="dev-links">
+        <div><a href="https://fewsteplabs.in">fewsteplabs.in</a></div>
+        <div><a href="mailto:ambuj20maurya@gmail.com">ambuj20maurya@gmail.com</a></div>
+        <div><a href="https://www.linkedin.com/in/21ambuj">linkedin.com/in/21ambuj</a></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Prepared by FewStep Labs by Ambuj Maurya for S.N. Public School, Mirzapur</span>
+      <span>Page 2 of 2</span>
+    </div>
+  </div>
+
+</body>
+</html>

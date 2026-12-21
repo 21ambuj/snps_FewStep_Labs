@@ -1,19 +1,27 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-navy-950: #07111f;
-  --color-navy-900: #0b192c;
-  --color-navy-800: #132946;
-  --color-navy-700: #1e3a5f;
-  --color-crimson-700: #991b1b;
-  --color-crimson-600: #b91c1c;
-  --color-crimson-500: #dc2626;
-  --color-gold-600: #b45309;
-  --color-gold-500: #d97706;
-  --color-gold-400: #f59e0b;
-  --color-surface: #f8fafc;
-  --color-surface-warm: #faf9f6;
-  --color-border-subtle: #e2e8f0;
+  /* Primary dark palette: Deep Midnight Forest */
+  --color-navy-950: #071915;
+  --color-navy-900: #0c231e;
+  --color-navy-800: #13342c;
+  --color-navy-700: #1c4b40;
+
+  /* Accent palette: Warm Terracotta / Burnt Saffron */
+  --color-crimson-700: #9a3412;
+  --color-crimson-600: #c2410c;
+  --color-crimson-500: #ea580c;
+
+  /* Highlight palette: Brushed Champagne Gold */
+  --color-gold-600: #a16207;
+  --color-gold-500: #ca8a04;
+  --color-gold-400: #e5b84b;
+
+  /* Warm editorial surfaces */
+  --color-surface: #faf9f6;
+  --color-surface-warm: #f4f1ea;
+  --color-border-subtle: #e4e0d6;
+
   --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
   --font-display: var(--font-outfit), "Outfit", system-ui, sans-serif;
 }
@@ -27,7 +35,7 @@
 
   body {
     background-color: var(--color-surface);
-    color: #0f172a;
+    color: #14201c;
     font-family: var(--font-sans);
     overflow-x: clip;
   }
@@ -75,14 +83,13 @@
   }
 }
 
-/* Soft ambient glow without repeating stripes or grid lines */
+/* Soft ambient glow matching the Forest + Terracotta theme */
 .bg-heritage-texture {
   background-image:
-    radial-gradient(circle at 18% 22%, rgba(245, 158, 11, 0.08), transparent 48%),
-    radial-gradient(circle at 82% 78%, rgba(185, 28, 28, 0.1), transparent 48%);
+    radial-gradient(circle at 18% 22%, rgba(229, 184, 75, 0.1), transparent 48%),
+    radial-gradient(circle at 82% 78%, rgba(194, 65, 12, 0.14), transparent 48%);
 }
 
-/* Clean subtle warmth for light sections */
 .bg-paper-texture {
   background-image: none;
 }
@@ -93,12 +100,12 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #f4f1ea;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #c7c1b3;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #9f9786;
 }
